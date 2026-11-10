@@ -120,3 +120,4 @@ export default function JournalFilterList({ posts }: { posts: Post[] }) {
     </div>
   );
 }
+

@@ -124,3 +124,4 @@ Use this only as a short, optional "Ventures" section or page: a calm, honest li
 - Build one section at a time, run the app, fix errors, then summarize what you chose.
 - Do not ask questions unless truly blocked; make a sensible choice and tell me.
 - Never hard-code content inside components; read it from `/content`.
+

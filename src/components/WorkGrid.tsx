@@ -138,3 +138,4 @@ export default function WorkGrid({ limit, showFilters = false }: WorkGridProps) 
     </section>
   );
 }
+

@@ -194,3 +194,4 @@ Concept: my portrait is the background; my name is huge and sits in front of or 
 2. Start each prompt with: "Follow DESIGN.md strictly."
 3. Build in order: tokens and theme switch, nav and layout shell, hero, then each section.
 4. After each step, review the screenshot against this file and ask for specific fixes (type size, spacing, radius, colors).
+

@@ -73,7 +73,18 @@ export default function Hero() {
         </div>
 
         {/* Center / Signature Stage: Giant Name + Layered Portrait */}
-        <div className="relative w-full h-[480px] sm:h-[560px] md:h-[660px] flex items-center justify-center my-auto">
+        <div className="relative w-full h-[520px] sm:h-[620px] md:h-[720px] lg:h-[780px] xl:h-[840px] flex items-end justify-center my-auto overflow-visible">
+          {/* Targeted warm golden backlight glow matching Rihal's hair rim lighting */}
+          <div
+            className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[450px] sm:w-[600px] md:w-[750px] h-[350px] sm:h-[450px] md:h-[550px] rounded-full blur-[100px] pointer-events-none z-0"
+            style={{
+              background:
+                theme === "dark"
+                  ? "radial-gradient(circle, rgba(255,106,26,0.30) 0%, rgba(255,122,46,0.12) 50%, transparent 80%)"
+                  : "radial-gradient(circle, rgba(242,92,5,0.22) 0%, rgba(242,92,5,0.06) 50%, transparent 80%)",
+            }}
+          />
+
           {/* Layer 2: Giant Name Text (behind portrait) */}
           <div
             className="absolute inset-0 flex items-center justify-center pointer-events-none z-10 transition-transform duration-200 ease-out"
@@ -86,8 +97,8 @@ export default function Hero() {
               style={{
                 backgroundImage:
                   theme === "dark"
-                    ? "linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.40) 100%)"
-                    : "linear-gradient(180deg, #141414 0%, rgba(20, 20, 20, 0.35) 100%)",
+                    ? "linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.35) 100%)"
+                    : "linear-gradient(180deg, #141414 0%, rgba(20, 20, 20, 0.30) 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
               }}
@@ -96,48 +107,29 @@ export default function Hero() {
             </h1>
           </div>
 
-          {/* Layer 3: Portrait Cut-Out (Head & shoulders overlap the giant name for depth) */}
+          {/* Layer 3: Portrait Cut-Out (Head & shoulders overlap the giant name for cinematic depth) */}
           <div
-            className="relative z-20 h-full w-full max-w-[540px] md:max-w-[640px] mx-auto md:ml-auto md:mr-16 flex items-end justify-center pointer-events-none transition-transform duration-200 ease-out"
+            className="relative z-20 h-full w-full max-w-[850px] sm:max-w-[980px] md:max-w-[1120px] lg:max-w-[1240px] mx-auto flex items-end justify-center pointer-events-none transition-transform duration-200 ease-out"
             style={{
               transform: `translate3d(${portraitOffsetX}px, ${portraitOffsetY}px, 0)`,
             }}
           >
-            {/* Dark Theme Hero Portrait */}
-            <div
-              className={`relative w-full h-full flex items-end justify-center transition-opacity duration-500 ${
-                theme === "dark" ? "opacity-100" : "opacity-0 absolute inset-0"
-              }`}
-            >
+            {/* Real Photograph with high-contrast drop shadow */}
+            <div className="relative w-full h-full flex items-end justify-center">
               <Image
-                src="/images/hero-dark.webp"
-                alt="Rihal Ahmed - Web Designer & Developer"
-                width={700}
-                height={840}
+                src="/images/rihal-hero.png"
+                alt="Rihal Ahmed — Web Designer & Developer"
+                width={1024}
+                height={576}
                 priority
-                className="w-auto h-[95%] sm:h-[98%] object-contain object-bottom drop-shadow-2xl"
-              />
-            </div>
-
-            {/* Light Theme Hero Portrait */}
-            <div
-              className={`relative w-full h-full flex items-end justify-center transition-opacity duration-500 ${
-                theme === "light" ? "opacity-100" : "opacity-0 absolute inset-0"
-              }`}
-            >
-              <Image
-                src="/images/hero-light.webp"
-                alt="Rihal Ahmed - Web Designer & Developer"
-                width={700}
-                height={840}
-                priority
-                className="w-auto h-[95%] sm:h-[98%] object-contain object-bottom drop-shadow-xl"
+                className="w-full h-auto max-h-full object-contain object-bottom drop-shadow-[0_25px_60px_rgba(0,0,0,0.7)] transition-all duration-300"
+                sizes="(max-width: 768px) 100vw, (max-width: 1240px) 90vw, 1240px"
               />
             </div>
 
             {/* Bottom Gradient Overlay: Melts portrait seamlessly into the background per DESIGN.md */}
             <div
-              className="absolute bottom-0 left-0 right-0 h-40 pointer-events-none z-30"
+              className="absolute bottom-0 left-0 right-0 h-36 sm:h-44 md:h-52 pointer-events-none z-30"
               style={{
                 background: "var(--hero-overlay)",
               }}
@@ -153,3 +145,4 @@ export default function Hero() {
     </section>
   );
 }
+

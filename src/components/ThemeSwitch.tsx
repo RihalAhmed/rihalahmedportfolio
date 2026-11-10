@@ -34,3 +34,4 @@ export default function ThemeSwitch({ className = "", showLabel = false }: Theme
     </button>
   );
 }
+
