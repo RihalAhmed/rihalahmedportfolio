@@ -86,10 +86,10 @@ body {
 
 /* Typography styles per DESIGN.md section 3 */
 .hero-name-typography {
-  font-size: clamp(96px, 18vw, 280px);
+  font-size: clamp(38px, 7.5vw, 115px);
   font-weight: 500;
-  line-height: 0.9;
-  letter-spacing: -0.04em;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
 }
 
 h1, .h1-type {
