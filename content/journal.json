@@ -1,0 +1,35 @@
+[
+  {
+    "slug": "how-i-build-custom-sites-faster-with-antigravity",
+    "title": "How I build custom sites faster with Antigravity",
+    "subtitle": "Moving from idea to production-grade interactive build in days instead of weeks.",
+    "date": "2024-11-04",
+    "readTime": "5 min read",
+    "tags": ["Workflow", "Antigravity", "Engineering"],
+    "coverImage": "/images/journal/antigravity-cover.webp",
+    "excerpt": "How pair-programming with Antigravity changed my entire development cadence, collapsing the gap between design vision and shipping code.",
+    "content": "For years, the conventional web agency pipeline looked like this: designer spends two weeks in Figma, hands off static frames to developer, developer spends three weeks translating pixels into CSS, discovering edge cases, and coming back with compromises.\n\nWhen you pair deep design intuition with **Antigravity**, that friction vanishes.\n\n### 1. Eliminating the handoff chasm\n\nWhen I design, I think in states, fluidity, and kinetic feedback. Instead of trying to annotate 40 different micro-interaction states in static artboards, I prototype directly with Antigravity. I define the design tokens — strictly constrained CSS variables, responsive typography clamps, and spring physics — and build working components immediately.\n\n```css\n:root {\n  --accent: #FF6A1A;\n  --surface: #262626;\n  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);\n}\n```\n\n### 2. Context-aware refactoring\n\nWhat sets Antigravity apart is context retention across files. When I refactor a navigation pill or adjust an arched carousel math calculation, Antigravity understands the token hierarchy, ensuring no rogue hex values or broken responsive layouts slip in.\n\n### 3. Shipping becomes continuous\n\nInstead of \"design phase\" and \"build phase\", every day delivers working software. Clients review live URLs instead of static PNGs. Decisions happen 5x faster because everyone interacts with the real tactile product.\n\n**The takeaway:** Tools don't replace craft; they amplify the speed at which craft can be manifested in the real world."
+  },
+  {
+    "slug": "what-running-a-small-web-agency-taught-me-at-22",
+    "title": "What running a small web agency taught me at 22",
+    "subtitle": "Hard lessons from founding DevGrids, managing international clients, and delivering high stakes.",
+    "date": "2024-09-18",
+    "readTime": "7 min read",
+    "tags": ["Business", "Agency", "Lessons"],
+    "coverImage": "/images/journal/agency-cover.webp",
+    "excerpt": "Founding DevGrids Web Agency taught me more about pricing, positioning, and human psychology than any textbook ever could.",
+    "content": "Starting an agency at 21 felt exhilarating. You have no safety net, no corporate playbook — just a laptop, self-taught skills, and a hunger to build things that actually work.\n\nHere are the 4 fundamental lessons running DevGrids taught me:\n\n### 1. Clients don't buy code; they buy confidence\n\nEarly on, I would talk about Next.js hydration, WebGL shaders, and semantic HTML. Clients listened politely, but what they really wanted to know was: *\"Will this make our company look world-class, and will it bring us more inbound calls?\"*\n\nAlways frame your technical craft in terms of business velocity and credibility.\n\n### 2. Communication speed beats everything\n\nA 9/10 designer who replies in 20 minutes will always beat a 10/10 designer who vanishes for 4 days. Being direct, transparent, and proactive about progress creates instant trust.\n\n### 3. Clear scopes save relationships\n\nAmbiguity is the enemy of craft. The moment you define deliverables with razor precision — down to the exact revision cycles and performance metrics — the project moves forward with calm certainty.\n\n### 4. Specialization over generalization\n\nWhen we stopped building 'generic websites' and positioned ourselves strictly around **bespoke, highly branded flagship web experiences**, our inquiry quality tripled. When you stand for something specific, the right clients find you."
+  },
+  {
+    "slug": "my-design-process-from-blank-page-to-launch",
+    "title": "My design process: from blank page to launch",
+    "subtitle": "How I structure typography, color, kinetic feedback, and performance without templates.",
+    "date": "2024-08-05",
+    "readTime": "6 min read",
+    "tags": ["Design", "Typography", "Process"],
+    "coverImage": "/images/journal/design-cover.webp",
+    "excerpt": "A deep look into how I build a brand's digital atmosphere from the ground up: starting with the display type and finishing with 60fps motion.",
+    "content": "Starting with a blank canvas is either terrifying or thrilling. Over the last 5 years, I've developed a rigorous 5-step framework that guarantees a unique, unforgettable result every single time.\n\n### Step 1: The Soul & Typographic Anchor\n\nBefore touching a layout grid, I choose the type pairing. Typography carries 80% of a website's tone. A geometric sans like Poppins or Plus Jakarta Sans paired with a disciplined monospace creates an immediate architectural, studio-grade aesthetic.\n\n### Step 2: One Single Accent Color\n\nThe biggest mistake novice designers make is using too many colors. In my studio, we follow a strict rule: **One warm accent, covering no more than 10% of the viewport.** When everything shouts, nothing is heard. When only the primary action glows in warm orange (`#FF6A1A`), the eye instantly knows where to go.\n\n### Step 3: Depth Through Light, Not Borders\n\nFlat boxes with 2px borders look like administrative dashboards. To make a site feel cinematic, use soft ambient light, radial glows behind key cards, and layered image masks that blend softly into the page background.\n\n### Step 4: Kinetic Feedback\n\nMotion must explain, never obstruct. When a visitor hovers over an action button, the icon circular housing slides subtly, the card elevates 2px, and a soft glow blooms. It feels physical and responsive.\n\n### Step 5: Optimization & Ship\n\nA beautiful site that takes 4 seconds to load is a failure. Every image is converted to WebP/AVIF, fonts are self-hosted with `font-display: swap`, and scripts are deferred. 100/100 Lighthouse on mobile is non-negotiable."
+  }
+]

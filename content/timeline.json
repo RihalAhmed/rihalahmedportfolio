@@ -1,0 +1,38 @@
+[
+  {
+    "year": "2019",
+    "title": "First Lines of Code",
+    "role": "Self-Taught Explorer",
+    "description": "Began learning HTML, CSS, and modern web fundamentals in Sylhet. Built my first experimental websites and fell in love with digital craftsmanship."
+  },
+  {
+    "year": "2020",
+    "title": "JavaScript, React & Deep Dive into UI",
+    "role": "Front-End Developer",
+    "description": "Mastered modern JavaScript and React component architecture. Started building complex interactive UI prototypes and taking on freelance projects."
+  },
+  {
+    "year": "2021",
+    "title": "Agency Experience",
+    "role": "Remote Web Developer",
+    "description": "Joined a fast-paced web agency remotely. Delivered full client builds under tight deadlines, learning how production agencies operate at scale."
+  },
+  {
+    "year": "2022",
+    "title": "Founded DevGrids Web Agency",
+    "role": "Founder & Lead Designer",
+    "description": "Launched DevGrids Web Agency to serve international clients with high-end, custom-crafted digital flagships. Ran end-to-end design, code, and client operations."
+  },
+  {
+    "year": "2023",
+    "title": "40+ Projects Shipped Worldwide",
+    "role": "Agency Director & Creative Technologist",
+    "description": "Expanded DevGrids portfolio across US, UK, and Europe. Built custom internal portals, optimized performance, and developed repeatable design systems."
+  },
+  {
+    "year": "2024 - Present",
+    "title": "Independent Studio & The Designer Who Ships",
+    "role": "Independent Creative Technologist",
+    "description": "Specializing in ultra-custom, highly branded flagship websites and web apps. Leveraging Antigravity for lightning-fast execution, shipping polished digital experiences that elevate brands."
+  }
+]

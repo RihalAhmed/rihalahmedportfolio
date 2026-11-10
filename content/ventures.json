@@ -1,0 +1,25 @@
+{
+  "title": "Ventures",
+  "subtitle": "Long-term experiments, ventures, and physical craft.",
+  "statement": "Beyond client client work, I am quietly laying the groundwork for three complementary ventures over the next decade. No rushed announcements, no artificial hype — just deliberate, focused building.",
+  "ventures": [
+    {
+      "pillar": "01",
+      "type": "Online Software Business",
+      "status": "In Research & Prototyping",
+      "description": "Micro-SaaS tools built to eliminate friction for independent digital creators and modern design studios."
+    },
+    {
+      "pillar": "02",
+      "type": "Productized Service Business",
+      "status": "Evolving from DevGrids",
+      "description": "A high-velocity, high-standard web engineering studio with guaranteed turnaround and transparent pricing."
+    },
+    {
+      "pillar": "03",
+      "type": "Physical Craft & Business",
+      "status": "Long-term Horizon",
+      "description": "Tangible objects, physical workspaces, and bespoke studio equipment blending tactile industrial design with software precision."
+    }
+  ]
+}

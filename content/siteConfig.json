@@ -1,0 +1,56 @@
+{
+  "name": "Rihal Ahmed",
+  "firstName": "Rihal",
+  "lastName": "Ahmed",
+  "title": "Web Designer & Developer",
+  "tagline": "The designer who ships.",
+  "bio": "I design and build custom websites that make brands stand out. Self-taught since 2019, I have run my own agency (DevGrids) and worked inside another, so I understand both the craft and the business. I move fast, care about details, and ship.",
+  "availability": {
+    "isAvailable": true,
+    "badgeText": "Available for new projects",
+    "statusNote": "Accepting international client bookings for Q1/Q2"
+  },
+  "hero": {
+    "intro": "Web Designer & Developer building custom, high-branded websites.",
+    "pitch": "No cookie-cutter templates. Fast, result-driven digital flagship sites engineered to convert.",
+    "ctaText": "See my work",
+    "secondaryCtaText": "Start a project"
+  },
+  "introStatement": {
+    "headline": "I craft distinct digital identities and high-performing websites for brands that refuse to blend in.",
+    "subtext": "Self-taught since 2019, former agency founder at DevGrids, and hands-on builder. I bridge high-aesthetic design with clean production-ready code — shipping products in days, not quarters.",
+    "stats": [
+      { "value": "5+", "label": "Years building for the web" },
+      { "value": "40+", "label": "Projects shipped worldwide" },
+      { "value": "99+", "label": "Lighthouse speed score" },
+      { "value": "100%", "label": "On-time delivery rate" }
+    ]
+  },
+  "contact": {
+    "email": "hello@rihal.design",
+    "agencyEmail": "rihal@devgrids.com",
+    "location": "Sylhet, Bangladesh",
+    "timezone": "UTC+6 (Works US / UK / Global hours)",
+    "responseGuarantee": "Guaranteed response within 12 hours"
+  },
+  "socials": [
+    { "name": "LinkedIn", "url": "https://linkedin.com/in/rihalahmed", "handle": "in/rihalahmed" },
+    { "name": "GitHub", "url": "https://github.com/rihalahmed", "handle": "@rihalahmed" },
+    { "name": "X / Twitter", "url": "https://twitter.com/rihalahmed", "handle": "@rihalahmed" },
+    { "name": "Dribbble", "url": "https://dribbble.com/rihalahmed", "handle": "rihalahmed" }
+  ],
+  "marquee": [
+    "ANTIGRAVITY AI",
+    "NEXT.JS 15",
+    "REACT 19",
+    "TYPESCRIPT",
+    "TAILWIND CSS",
+    "GSAP & FRAMER",
+    "FIGMA CRAFT",
+    "DEVGRIDS AGENCY",
+    "HIGH-CONVERTING UX",
+    "HEADLESS COMMERCE",
+    "LIGHTHOUSE 100",
+    "MOTION DESIGN"
+  ]
+}

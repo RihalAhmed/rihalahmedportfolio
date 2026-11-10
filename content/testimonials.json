@@ -1,0 +1,29 @@
+[
+  {
+    "id": "1",
+    "quote": "Rihal shipped our entire digital boutique in 14 days. The conversion rate jumped 210% on launch day.",
+    "name": "Marc Vanderberg",
+    "role": "Creative Director",
+    "company": "Kronos Geneva",
+    "avatar": "/images/testimonials/marc.webp",
+    "rating": 5
+  },
+  {
+    "id": "2",
+    "quote": "The speed and craftsmanship is unmatched. Investors specifically highlighted our website as proof of execution.",
+    "name": "David Chen",
+    "role": "Founder & CEO",
+    "company": "Nexis Labs SF",
+    "avatar": "/images/testimonials/david.webp",
+    "rating": 5
+  },
+  {
+    "id": "3",
+    "quote": "Translating our lighting studio's physical aura to code felt impossible until we worked with Rihal. Pure talent.",
+    "name": "Elena Rostova",
+    "role": "Principal Architect",
+    "company": "Vela Studios UK",
+    "avatar": "/images/testimonials/elena.webp",
+    "rating": 5
+  }
+]

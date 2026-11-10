@@ -1,0 +1,216 @@
+[
+  {
+    "id": "kronos-timepieces",
+    "slug": "kronos-timepieces",
+    "title": "Kronos Horology Flagship",
+    "subtitle": "Bespoke digital boutique for an ultra-luxury Swiss microbrand",
+    "client": "Kronos Geneva",
+    "category": "E-Commerce",
+    "year": "2024",
+    "featured": true,
+    "highlight": "+210% Conversion Rate",
+    "accentColor": "#FF6A1A",
+    "coverImage": "/images/projects/kronos-cover.webp",
+    "heroImage": "/images/projects/kronos-hero.webp",
+    "gallery": [
+      "/images/projects/kronos-detail-1.webp",
+      "/images/projects/kronos-detail-2.webp",
+      "/images/projects/kronos-detail-3.webp"
+    ],
+    "brief": "Kronos needed to escape standard Shopify templates and establish an untouchable digital presence matching their $25,000+ handcrafted mechanical watches. The objective was cinematic luxury with zero friction.",
+    "challenge": "Load heavy high-resolution imagery and interactive 3D dials while preserving a sub-second page speed and immaculate typography across all device viewports.",
+    "solution": "Built an uncompromised Next.js architecture with custom fluid typography, localized edge caching, silky smooth WebGL particle backgrounds, and a frictionless 2-step checkout flow.",
+    "deliverables": [
+      "Bespoke Brand Identity & Art Direction",
+      "Interactive 3D Configurator UI",
+      "Next.js Headless Architecture",
+      "Stripe Elements Global Checkout",
+      "Dynamic Sound Effects & Fluid Motion"
+    ],
+    "results": [
+      { "label": "Sales Conversion", "value": "+210%" },
+      { "label": "Lighthouse Score", "value": "100" },
+      { "label": "Average Time on Site", "value": "4m 12s" },
+      { "label": "First Contentful Paint", "value": "0.6s" }
+    ],
+    "testimonial": {
+      "quote": "Rihal does not just build websites; he builds digital empires. Kronos sold out its limited founders edition within 14 minutes of launch.",
+      "author": "Marc Vanderberg",
+      "role": "Creative Director, Kronos Geneva"
+    },
+    "liveUrl": "https://kronos-watches.example.com",
+    "githubUrl": "https://github.com/rihalahmed/kronos-flagship"
+  },
+  {
+    "id": "vela-aura",
+    "slug": "vela-aura",
+    "title": "Vela Aura Studio",
+    "subtitle": "Atmospheric architectural lighting portfolio & specification tool",
+    "client": "Vela Studios London",
+    "category": "Brand & Studio",
+    "year": "2024",
+    "featured": false,
+    "highlight": "+145% Inquiries",
+    "accentColor": "#FF8A3D",
+    "coverImage": "/images/projects/vela-cover.webp",
+    "heroImage": "/images/projects/vela-hero.webp",
+    "gallery": [
+      "/images/projects/vela-detail-1.webp",
+      "/images/projects/vela-detail-2.webp"
+    ],
+    "brief": "London architectural lighting studio Vela required a portfolio that mimicked the interplay of shadow and light that defines their physical installations.",
+    "challenge": "Rendering dynamic illumination shaders without draining mobile battery or lagging on mid-tier hardware.",
+    "solution": "Crafted lightweight CSS glow matrices combined with curated monochrome photography, giving clients an intimate sensory feeling of lighting ambiance.",
+    "deliverables": [
+      "Dynamic Light Shader Experimentation",
+      "Custom Editorial CMS Integration",
+      "Interactive Spec Sheet Generator",
+      "Fluid Full-screen Navigation"
+    ],
+    "results": [
+      { "label": "Qualified Leads", "value": "+145%" },
+      { "label": "Bounce Rate", "value": "22%" },
+      { "label": "Mobile Engagement", "value": "+88%" }
+    ],
+    "testimonial": {
+      "quote": "Working with Rihal was effortless. He has an unmatched visual taste and translated our lighting philosophy into pure code.",
+      "author": "Elena Rostova",
+      "role": "Principal Architect, Vela Studios"
+    },
+    "liveUrl": "https://vela-aura.example.com"
+  },
+  {
+    "id": "nexis-intelligence",
+    "slug": "nexis-intelligence",
+    "title": "Nexis AI Engine",
+    "subtitle": "Interactive product marketing site for San Francisco AI automation",
+    "client": "Nexis Labs Inc.",
+    "category": "SaaS / Web App",
+    "year": "2024",
+    "featured": false,
+    "highlight": "$1.4M Seed Closed",
+    "accentColor": "#FF6A1A",
+    "coverImage": "/images/projects/nexis-cover.webp",
+    "heroImage": "/images/projects/nexis-hero.webp",
+    "gallery": [
+      "/images/projects/nexis-detail-1.webp",
+      "/images/projects/nexis-detail-2.webp"
+    ],
+    "brief": "San Francisco based AI venture needed a commanding, high-credibility website ahead of their Seed funding announcements.",
+    "challenge": "Explaining complex algorithmic pipeline concepts to non-technical enterprise buyers without drowning them in jargon.",
+    "solution": "Designed interactive node-graph animations and a live interactive workflow simulator that allows visitors to test prompt chains in real-time right on the landing page.",
+    "deliverables": [
+      "Interactive Node Canvas",
+      "High-Conversion Waitlist Mechanics",
+      "Design System with 40+ Components",
+      "Framer Motion Micro-interactions"
+    ],
+    "results": [
+      { "label": "Waitlist Signups", "value": "18,400+" },
+      { "label": "Seed Funding", "value": "$1.4M" },
+      { "label": "Venture Meetings", "value": "42" }
+    ],
+    "testimonial": {
+      "quote": "Rihal shipped our entire marketing platform in 9 days. Investors specifically cited our site as proof of engineering polish.",
+      "author": "David Chen",
+      "role": "Founder & CEO, Nexis Labs"
+    },
+    "liveUrl": "https://nexis-ai.example.com"
+  },
+  {
+    "id": "devgrids-agency",
+    "slug": "devgrids-agency",
+    "title": "DevGrids Operating System",
+    "subtitle": "Custom client portal and agency delivery framework",
+    "client": "DevGrids Web Agency",
+    "category": "Agency & Tools",
+    "year": "2023",
+    "featured": false,
+    "highlight": "40+ Client Hubs",
+    "accentColor": "#FF7A2E",
+    "coverImage": "/images/projects/devgrids-cover.webp",
+    "heroImage": "/images/projects/devgrids-hero.webp",
+    "gallery": [
+      "/images/projects/devgrids-detail-1.webp"
+    ],
+    "brief": "As the founder of DevGrids, I created our internal client operating hub to streamline client onboarding, design proof approvals, and automated milestone invoicing.",
+    "challenge": "Replacing 5 disconnected SaaS tools (Notion, Loom, Stripe, Trello, DocuSign) with a single branded client command center.",
+    "solution": "Built a unified Next.js dashboard with role-based access, instant project feedback threads, and real-time Figma prototype embeds.",
+    "deliverables": [
+      "Client Portal Architecture",
+      "Automated Milestone Invoicing",
+      "Live Figma Frame Review Engine",
+      "Direct WhatsApp / Slack Webhook Relay"
+    ],
+    "results": [
+      { "label": "Client Retention", "value": "94%" },
+      { "label": "Admin Time Saved", "value": "15 hrs/wk" },
+      { "label": "Invoice Turnaround", "value": "< 24 hrs" }
+    ],
+    "liveUrl": "https://devgrids.agency"
+  },
+  {
+    "id": "lumina-sound",
+    "slug": "lumina-sound",
+    "title": "Lumina Modular Synthesizer",
+    "subtitle": "Experimental browser-based generative audio synthesizer",
+    "client": "Lumina Sound Lab",
+    "category": "Creative Tech",
+    "year": "2024",
+    "featured": false,
+    "highlight": "Awwwards Nominee",
+    "accentColor": "#F25C05",
+    "coverImage": "/images/projects/lumina-cover.webp",
+    "heroImage": "/images/projects/lumina-hero.webp",
+    "gallery": [
+      "/images/projects/lumina-detail-1.webp"
+    ],
+    "brief": "An open-source exploration into tactile audio synthesis directly inside the modern web browser.",
+    "challenge": "Zero-latency audio processing coupled with 60fps WebGL frequency spectrogram visualizers.",
+    "solution": "Utilized Web Audio API AudioWorklets running on a dedicated audio thread, wrapped in a tactile skeuomorphic-meets-brutalist UI.",
+    "deliverables": [
+      "Custom Web Audio Graph",
+      "Realtime Canvas Visualizer",
+      "MIDI Controller Keyboard Binding",
+      "Sound Preset Export & Import"
+    ],
+    "results": [
+      { "label": "GitHub Stars", "value": "1,200+" },
+      { "label": "Audio Latency", "value": "< 8ms" },
+      { "label": "Global Users", "value": "65k+" }
+    ],
+    "liveUrl": "https://lumina-sound.example.com"
+  },
+  {
+    "id": "forma-scandinavia",
+    "slug": "forma-scandinavia",
+    "title": "Forma Scandinavian Studio",
+    "subtitle": "Minimalist editorial platform for Copenhagen architects",
+    "client": "Forma CPH",
+    "category": "Brand & Studio",
+    "year": "2023",
+    "featured": false,
+    "highlight": "6 Design Awards",
+    "accentColor": "#FF8A3D",
+    "coverImage": "/images/projects/forma-cover.webp",
+    "heroImage": "/images/projects/forma-hero.webp",
+    "gallery": [
+      "/images/projects/forma-detail-1.webp"
+    ],
+    "brief": "Copenhagen architecture firm seeking a website that exemplifies Nordic restraint, clean negative space, and deep respect for architectural materials.",
+    "challenge": "Creating an asymmetrical layout that maintains rhythm and clarity on both 32-inch 4K studio displays and pocket devices.",
+    "solution": "Implemented a modular 12-column adaptive system with subtle scroll-synced parallax and monochromatic image transitions.",
+    "deliverables": [
+      "Custom Editorial Layout Grid",
+      "Architectural Blueprint Viewer",
+      "GSAP Smooth Scroll Integration",
+      "High-Fidelity Project Case Studies"
+    ],
+    "results": [
+      { "label": "Client Inquiries", "value": "+180%" },
+      { "label": "Awards Received", "value": "6" },
+      { "label": "Avg Session Time", "value": "3m 48s" }
+    ],
+    "liveUrl": "https://forma-cph.example.com"
+  }
+]

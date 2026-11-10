@@ -1,0 +1,63 @@
+[
+  {
+    "id": "brand-site",
+    "title": "Brand Flagship Site",
+    "subtitle": "For established companies & high-growth brands seeking a distinctive digital identity.",
+    "timeline": "2 - 3 weeks",
+    "price": "Starting at $3,500",
+    "featured": false,
+    "description": "A bespoke, custom-crafted website that commands market authority, loads in under a second, and converts visitors into loyal clients.",
+    "features": [
+      "Custom UI/UX designed in Figma (No templates)",
+      "Next.js 15 + React 19 production build",
+      "Cinematic motion & scroll-driven interactions",
+      "Sub-second loading & 100/100 Lighthouse score",
+      "Full CMS setup (MDX or headless CMS)",
+      "SEO, OpenGraph cards & structured JSON-LD data",
+      "30 days post-launch warranty & training"
+    ],
+    "cta": "Request proposal",
+    "popular": false
+  },
+  {
+    "id": "custom-web-app",
+    "title": "Custom Web Application",
+    "subtitle": "Full-stack interactive products, client portals, and SaaS interfaces.",
+    "timeline": "3 - 5 weeks",
+    "price": "Starting at $6,000",
+    "featured": true,
+    "featuredBadge": "Most Selected",
+    "description": "High-fidelity interactive web applications with robust architecture, complex state management, database integration, and delightful micro-interactions.",
+    "features": [
+      "Everything in Brand Flagship Site",
+      "Full-stack Next.js app with server actions / API",
+      "User authentication & role-based dashboards",
+      "Payment processing (Stripe / LemonSqueezy)",
+      "Interactive data visualizations & graphs",
+      "Real-time state & custom audio/canvas widgets",
+      "Automated CI/CD pipelines & Vercel deployment",
+      "60 days dedicated support & iterative enhancements"
+    ],
+    "cta": "Build your product",
+    "popular": true
+  },
+  {
+    "id": "ongoing-partner",
+    "title": "Studio Partnership",
+    "subtitle": "Dedicated design & development bandwidth for active agencies & scaling startups.",
+    "timeline": "Monthly Retainer",
+    "price": "$4,200 / month",
+    "featured": false,
+    "description": "Your on-demand senior design technologist. No bloated agency overhead, no hiring delays. Direct WhatsApp / Slack channel with rapid 48-hour turnarounds.",
+    "features": [
+      "Dedicated development & design queue (1 active task at a time)",
+      "Average turnaround: 24 to 48 hours per request",
+      "Landing pages, new features, and design systems",
+      "Direct communication via Slack or WhatsApp",
+      "Code reviews, performance audits & refactoring",
+      "Pause or cancel anytime with zero lock-in"
+    ],
+    "cta": "Reserve your slot",
+    "popular": false
+  }
+]
