@@ -47,25 +47,23 @@ export default function Hero() {
       />
 
       {/* Main Content Area */}
-      <div className="relative w-full max-w-content mx-auto flex-1 flex flex-col justify-between z-10">
-        {/* Top Info Bar: Stays exactly in place at the top (z-30) */}
-        <div className="relative z-30 grid grid-cols-1 md:grid-cols-12 gap-6 pt-4 items-center">
-          <div className="md:col-span-8 flex flex-col items-start gap-4">
+      <div className="relative w-full max-w-[1800px] mx-auto flex-1 flex flex-col justify-between z-10">
+        {/* Top Info Bar: Max width 1800px with justify space between (z-30) */}
+        <div className="relative z-30 w-full flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pt-4">
+          <div className="flex flex-col items-start gap-4 max-w-2xl lg:max-w-3xl">
             <AvailabilityBadge />
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-medium leading-[1.15] text-text tracking-tight max-w-2xl">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-medium leading-[1.15] text-text tracking-tight">
               {siteConfig.hero.intro}
             </h2>
           </div>
 
-          <div className="md:col-span-4 flex flex-col md:items-end justify-center gap-3 text-left md:text-right">
-            <div className="flex items-center gap-3">
-              <Button href="#work" variant="primary">
-                {siteConfig.hero.ctaText}
-              </Button>
-              <Button href="/contact" variant="secondary">
-                {siteConfig.hero.secondaryCtaText}
-              </Button>
-            </div>
+          <div className="flex items-center gap-3 shrink-0 self-start md:self-center">
+            <Button href="#work" variant="primary">
+              {siteConfig.hero.ctaText}
+            </Button>
+            <Button href="/contact" variant="secondary">
+              {siteConfig.hero.secondaryCtaText}
+            </Button>
           </div>
         </div>
 
