@@ -37,7 +37,7 @@ export default function Hero() {
   const portraitOffsetY = mousePos.y * 6;
 
   return (
-    <section className="relative w-full min-h-screen flex flex-col justify-between pt-28 pb-8 px-6 md:px-12 overflow-hidden select-none">
+    <section className="relative w-full min-h-screen flex flex-col justify-between pt-28 pb-4 px-6 md:px-12 overflow-hidden select-none">
       {/* Ambient background glow & radial light */}
       <div
         className="absolute top-1/4 right-1/4 w-[500px] h-[500px] md:w-[700px] md:h-[700px] rounded-full blur-[120px] pointer-events-none transition-opacity duration-500"
@@ -48,8 +48,8 @@ export default function Hero() {
 
       {/* Main Content Area */}
       <div className="relative w-full max-w-content mx-auto flex-1 flex flex-col justify-between z-10">
-        {/* Top Info Bar: Availability, Heading & Action Buttons (Description moved to About per request) */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 pt-4 items-center">
+        {/* Top Info Bar: Stays exactly in place at the top (z-30) */}
+        <div className="relative z-30 grid grid-cols-1 md:grid-cols-12 gap-6 pt-4 items-center">
           <div className="md:col-span-8 flex flex-col items-start gap-4">
             <AvailabilityBadge />
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-medium leading-[1.15] text-text tracking-tight max-w-2xl">
@@ -69,11 +69,11 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Center / Signature Stage: Giant Name Behind + Lifted Portrait in Front */}
-        <div className="relative w-full h-[520px] sm:h-[620px] md:h-[720px] lg:h-[780px] xl:h-[820px] flex items-center justify-center my-auto overflow-visible">
+        {/* Center / Signature Stage: Overlaps upwards towards the top without moving the above section, and sits FLUSH at the bottom to remove the gap */}
+        <div className="relative w-full flex-1 min-h-[460px] sm:min-h-[540px] md:min-h-[620px] lg:min-h-[680px] flex items-end justify-center overflow-visible -mt-20 sm:-mt-28 md:-mt-36 lg:-mt-44 xl:-mt-48">
           {/* Targeted warm golden backlight glow matching Rihal's hair rim lighting */}
           <div
-            className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[450px] sm:w-[600px] md:w-[750px] h-[350px] sm:h-[450px] md:h-[550px] rounded-full blur-[100px] pointer-events-none z-0"
+            className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[450px] sm:w-[600px] md:w-[750px] h-[350px] sm:h-[450px] md:h-[550px] rounded-full blur-[100px] pointer-events-none z-0"
             style={{
               background:
                 theme === "dark"
@@ -82,7 +82,7 @@ export default function Hero() {
             }}
           />
 
-          {/* Layer 2: Giant Name Text (BEHIND portrait, as originally designed) */}
+          {/* Layer 2: Giant Name Text (BEHIND portrait, centered across the stage) */}
           <div
             className="absolute inset-0 flex items-center justify-center pointer-events-none z-10 transition-transform duration-200 ease-out"
             style={{
@@ -104,29 +104,29 @@ export default function Hero() {
             </h1>
           </div>
 
-          {/* Layer 3: Portrait Cut-Out (Reduced in size and lifted up toward the top even more) */}
+          {/* Layer 3: Portrait Cut-Out (Flush with bottom to remove gap, reaching high towards top) */}
           <div
-            className="relative z-20 h-full w-full max-w-[620px] sm:max-w-[720px] md:max-w-[820px] lg:max-w-[900px] mx-auto flex items-end justify-center pointer-events-none pb-12 sm:pb-16 md:pb-24 transition-transform duration-200 ease-out"
+            className="relative z-20 w-full max-w-[620px] sm:max-w-[720px] md:max-w-[820px] lg:max-w-[880px] mx-auto flex items-end justify-center pointer-events-none transition-transform duration-200 ease-out"
             style={{
-              transform: `translate3d(${portraitOffsetX}px, ${portraitOffsetY - 60}px, 0)`,
+              transform: `translate3d(${portraitOffsetX}px, ${portraitOffsetY}px, 0)`,
             }}
           >
-            {/* Real Photograph with high-contrast drop shadow */}
-            <div className="relative w-full h-full flex items-end justify-center">
+            {/* Real Photograph with high-contrast drop shadow, sitting flush at bottom */}
+            <div className="relative w-full flex items-end justify-center">
               <Image
                 src="/images/rihal-hero.png"
                 alt="Rihal Ahmed — Web Designer & Developer"
                 width={1024}
                 height={576}
                 priority
-                className="w-full h-auto max-h-[90%] sm:max-h-[94%] object-contain object-bottom drop-shadow-[0_25px_60px_rgba(0,0,0,0.7)] transition-all duration-300"
+                className="w-full h-auto object-contain object-bottom drop-shadow-[0_25px_60px_rgba(0,0,0,0.7)] transition-all duration-300"
                 sizes="(max-width: 768px) 100vw, (max-width: 1240px) 90vw, 1240px"
               />
             </div>
 
-            {/* Bottom Gradient Overlay: Melts portrait seamlessly into the background */}
+            {/* Bottom Gradient Overlay: Melts portrait smoothly into the bottom marquee line */}
             <div
-              className="absolute bottom-0 left-0 right-0 h-36 sm:h-48 pointer-events-none z-30"
+              className="absolute bottom-0 left-0 right-0 h-24 sm:h-32 pointer-events-none z-30"
               style={{
                 background: "var(--hero-overlay)",
               }}
@@ -135,11 +135,10 @@ export default function Hero() {
         </div>
 
         {/* Bottom Marquee Strip */}
-        <div className="w-full pt-4">
+        <div className="w-full pt-1">
           <Marquee />
         </div>
       </div>
     </section>
   );
 }
-
