@@ -22,6 +22,9 @@ const config: Config = {
         accent: "var(--accent)",
         "accent-strong": "var(--accent-strong)",
         "accent-contrast": "var(--accent-contrast)",
+        "steel-bg": "var(--steel-bg)",
+        "steel-surface": "var(--steel-surface)",
+        "steel-border": "var(--steel-border)",
       },
       borderRadius: {
         pill: "999px",

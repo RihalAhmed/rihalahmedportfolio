@@ -22,13 +22,22 @@ export default function ArchedCarousel() {
   ];
 
   return (
-    <section className="relative w-full py-28 md:py-40 px-6 md:px-12 overflow-hidden bg-bg border-t border-border">
-      {/* Subtle radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-accent/10 rounded-full blur-[140px] pointer-events-none" />
+    <section className="relative w-full py-28 md:py-40 px-6 md:px-12 overflow-hidden bg-steel-bg border-y border-steel-border transition-colors duration-300">
+      {/* Solid steel ambient highlight & radial warmth */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-40"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse at 50% 25%, rgba(255, 255, 255, 0.07) 0%, transparent 70%)",
+        }}
+      />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-accent/15 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-content mx-auto flex flex-col items-center text-center relative z-10">
         {/* Section Pill */}
-        <span className="mono-label text-accent mb-8">Visual Gallery</span>
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-pill bg-steel-surface border border-steel-border mb-8 shadow-sm">
+          <span className="mono-label text-accent font-semibold">Visual Gallery</span>
+        </div>
 
         {/* Fanned Arc Carousel Container */}
         <div className="relative w-full max-w-5xl h-[280px] sm:h-[340px] md:h-[420px] flex items-center justify-center mb-12 sm:mb-16">

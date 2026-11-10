@@ -187,7 +187,7 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
         </div>
 
         {/* Interactive Before & After Comparison Slider */}
-        <div className="mb-24 md:mb-32 space-y-6">
+        <div className="mb-24 md:mb-32 p-8 md:p-12 rounded-card bg-steel-bg border border-steel-border shadow-dark space-y-6">
           <div className="space-y-2">
             <span className="mono-label text-accent">Transformation</span>
             <h2 className="text-2xl md:text-3xl font-medium text-text tracking-tight">
