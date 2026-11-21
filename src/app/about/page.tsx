@@ -76,7 +76,7 @@ export default function AboutPage() {
           <div className="lg:col-span-5 relative">
             <div className="relative w-full aspect-[4/5] rounded-card overflow-hidden bg-surface border border-border shadow-dark">
               <Image
-                src="/images/hero-dark.webp"
+                src="/images/about/rihal-about.png"
                 alt="Rihal Ahmed"
                 fill
                 priority

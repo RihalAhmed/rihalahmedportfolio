@@ -1,0 +1,83 @@
+[
+  {
+    "id": "the-luxury-watch-agency",
+    "name": "The Luxury Watch Agency",
+    "founderTitle": "Founder & Creative Director",
+    "foundedYear": "2024",
+    "status": "Active & Booking",
+    "logo": "/images/agencies/luxury-watch-logo.webp",
+    "tagline": "AI-Powered Web Design Studio Exclusively for Watch Brands",
+    "description": "An AI-powered web design studio built exclusively for watch brands. Refined across 10+ watch brands in the USA and UAE, turning visitors into collectors who need to own what you make. We engineer digital flagships around desire, craftsmanship, and luxury-grade speed.",
+    "specialties": [
+      "Luxury Brand Websites",
+      "Social Media Direction",
+      "AI Product Photography",
+      "Horology Marketing Systems"
+    ],
+    "highlights": [
+      "10+ Watch Brands across USA & UAE",
+      "Boutique-Grade Digital Storytelling",
+      "Sub-second Luxury Conversion UX"
+    ],
+    "websiteUrl": "https://www.theluxurywatchagency.com/",
+    "isWebsiteActive": true,
+    "linkedinUrl": "https://www.linkedin.com/company/the-luxury-watch-agency/",
+    "instagramUrl": "https://www.instagram.com/theluxurywatchagency/",
+    "videoFeature": {
+      "title": "Why a Luxury Watch's Digital Presence Must Match Its Craftsmanship",
+      "author": "Rihal Ahmed",
+      "instagramUrl": "https://www.instagram.com/p/DcRKexOT64D/",
+      "embedUrl": "https://www.instagram.com/p/DcRKexOT64D/embed",
+      "description": "Watch Rihal Ahmed break down how a $3,000 to $30,000 timepiece requires an online boutique experience that builds trust, commands desire, and closes sales without saying a word."
+    },
+    "portfolioImages": [
+      "/images/agencies/watch-portfolio-1.png",
+      "/images/agencies/watch-portfolio-2.png"
+    ]
+  },
+  {
+    "id": "devgrids-web-agency",
+    "name": "DevGrids Web Agency",
+    "founderTitle": "Founder & Technical Director",
+    "foundedYear": "2021",
+    "status": "Platform Upgrades in Progress",
+    "logo": "/images/agencies/devgrids-logo.jpg",
+    "tagline": "High-Converting, SEO-Optimized Websites for Construction & Trade Contractors",
+    "description": "At DevGrids, we help roofing, siding, and drywall contractors grow their businesses through high-converting, SEO-optimized web platforms that establish local authority and generate predictable inbound calls. Every build is strategically engineered for speed, mobile responsiveness, and Google search dominance.",
+    "specialties": [
+      "Custom Contractor Websites",
+      "Local SEO Architecture",
+      "High-Conversion Lead Funnels",
+      "Performance Web Engineering"
+    ],
+    "highlights": [
+      "40+ Web Projects Shipped Worldwide",
+      "Dedicated Contractor Inbound Systems",
+      "Full-Service Web Operations"
+    ],
+    "websiteUrl": null,
+    "isWebsiteActive": false,
+    "websiteNote": "Official site is currently undergoing platform upgrades",
+    "linkedinUrl": "https://www.linkedin.com/company/devgrids-lab",
+    "facebookUrl": "https://www.facebook.com/devgridslab",
+    "socialMoments": [
+      {
+        "type": "Keynote Speech",
+        "title": "Conference Speech on Youth & Entrepreneurship",
+        "quote": "It's never too early to start chasing your dreams. Believe in yourself and take the first step towards success!",
+        "tags": ["#entrepreneur", "#startup", "#webdeveloper", "#motivate"],
+        "url": "https://www.facebook.com/share/r/1AEQJX2tzi/"
+      },
+      {
+        "type": "Team Culture",
+        "title": "DevGrids Engineering Team",
+        "quote": "Building, shipping, and collaborating with our core technical team.",
+        "tags": ["#team", "#agency", "#devgrids"],
+        "url": "https://www.facebook.com/share/p/1c1ctiEcwE/"
+      }
+    ],
+    "portfolioImages": [
+      "/images/agencies/devgrids-portfolio-1.jpg"
+    ]
+  }
+]
