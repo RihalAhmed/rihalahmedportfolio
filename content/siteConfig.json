@@ -29,13 +29,14 @@
   "contact": {
     "email": "rihalahmed10@gmail.com",
     "agencyEmail": "rihalahmed10@gmail.com",
-    "location": "Sylhet, Bangladesh",
+    "location": "Kushtia, Bangladesh",
     "timezone": "UTC+6 (Works US / UK / Global hours)",
     "responseGuarantee": "Guaranteed response within 12 hours"
   },
   "socials": [
     { "name": "LinkedIn", "url": "https://linkedin.com/in/rihalahmed", "handle": "in/rihalahmed" },
     { "name": "GitHub", "url": "https://github.com/rihalahmed", "handle": "@rihalahmed" },
+    { "name": "Instagram", "url": "https://www.instagram.com/theluxurywatchagency/", "handle": "@theluxurywatchagency" },
     { "name": "X / Twitter", "url": "https://twitter.com/rihalahmed", "handle": "@rihalahmed" },
     { "name": "Dribbble", "url": "https://dribbble.com/rihalahmed", "handle": "rihalahmed" }
   ],

@@ -20,21 +20,17 @@ function AgencyVideoPlayer({
     if (isPlaying) {
       videoRef.current.pause();
     } else {
-      videoRef.current.play();
+      videoRef.current.muted = false;
+      videoRef.current.volume = 1;
+      videoRef.current.play().catch((err) => {
+        console.error("Playback error:", err);
+      });
     }
   };
 
   return (
-    <div className="relative w-full aspect-[16/9] rounded-card overflow-hidden bg-black border border-border shadow-dark flex items-center justify-center group select-none">
-      {/* Ambient background blur */}
-      {poster && (
-        <div
-          className="absolute inset-0 bg-cover bg-center blur-2xl opacity-35 scale-110 pointer-events-none"
-          style={{ backgroundImage: `url(${poster})` }}
-        />
-      )}
-
-      {/* Main Crisp Video */}
+    <div className="relative w-full max-w-[340px] sm:max-w-[380px] md:max-w-[420px] aspect-[9/16] mx-auto rounded-card overflow-hidden bg-black border border-border shadow-dark flex items-center justify-center group select-none">
+      {/* 9:16 Vertical Video (No ambient blur, crisp full player) */}
       <video
         ref={videoRef}
         src={src}
@@ -45,7 +41,7 @@ function AgencyVideoPlayer({
         onPause={() => setIsPlaying(false)}
         onEnded={() => setIsPlaying(false)}
         onClick={togglePlay}
-        className="relative z-10 w-full h-full object-contain cursor-pointer"
+        className="w-full h-full object-cover cursor-pointer"
       />
 
       {/* Single Play / Pause Button */}
@@ -55,7 +51,7 @@ function AgencyVideoPlayer({
         aria-label={isPlaying ? "Pause video" : "Play video"}
         className={`absolute z-20 w-16 h-16 md:w-20 md:h-20 rounded-full bg-accent text-white flex items-center justify-center shadow-glow transition-all duration-300 cursor-pointer ${
           isPlaying
-            ? "opacity-0 group-hover:opacity-90 scale-90 group-hover:scale-100"
+            ? "opacity-0 group-hover:opacity-95 scale-90 group-hover:scale-100"
             : "opacity-100 scale-100 hover:scale-105"
         }`}
       >

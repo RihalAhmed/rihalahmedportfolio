@@ -37,7 +37,7 @@ export default function Hero() {
   const portraitOffsetY = mousePos.y * 6;
 
   return (
-    <section className="relative w-full min-h-screen flex flex-col justify-between pt-28 pb-0 px-6 md:px-12 overflow-hidden select-none">
+    <section className="relative w-full min-h-screen flex flex-col justify-between pt-28 pb-0 overflow-hidden select-none">
       {/* Ambient background glow & radial light */}
       <div
         className="absolute top-1/4 right-1/4 w-[500px] h-[500px] md:w-[700px] md:h-[700px] rounded-full blur-[120px] pointer-events-none transition-opacity duration-500"
@@ -47,7 +47,7 @@ export default function Hero() {
       />
 
       {/* Main Content Area: max-width 1600px */}
-      <div className="relative w-full max-w-[1600px] mx-auto flex-1 flex flex-col justify-between z-10">
+      <div className="relative w-full max-w-[1600px] mx-auto px-6 md:px-12 flex-1 flex flex-col justify-between z-10">
         {/* Top Info Bar: Max width with justify space between (z-30) */}
         <div className="relative z-30 w-full flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pt-4">
           <div className="flex flex-col items-start gap-4 max-w-2xl lg:max-w-3xl">
@@ -131,11 +131,11 @@ export default function Hero() {
             />
           </div>
         </div>
+      </div>
 
-        {/* Bottom Marquee Strip: Solid steel / ash architectural background */}
-        <div className="relative -mx-6 md:-mx-12 w-[calc(100%+3rem)] md:w-[calc(100%+6rem)] bg-[#202328] dark:bg-[#202328] [data-theme='light']:bg-[#E2DFD7] border-y border-white/10 dark:border-white/10 [data-theme='light']:border-black/10 py-3 sm:py-3.5 shadow-md">
-          <Marquee />
-        </div>
+      {/* Bottom Marquee Strip: 100% full viewport width edge-to-edge */}
+      <div className="relative w-full bg-[#202328] border-y border-white/10 py-3 sm:py-3.5 shadow-md z-30">
+        <Marquee />
       </div>
     </section>
   );

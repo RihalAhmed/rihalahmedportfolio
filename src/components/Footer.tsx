@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ArrowUp, Copy, Check, Sparkles } from "lucide-react";
-import ThemeSwitch from "./ThemeSwitch";
 import Button from "./Button";
 import siteConfig from "../../content/siteConfig.json";
 
@@ -156,11 +155,11 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar: Theme Switch, Copyright, Back to top */}
+        {/* Bottom Bar: Location, Copyright, Back to top */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-text-faint font-mono">
-          <div className="flex items-center gap-4">
-            <ThemeSwitch showLabel />
-            <span>Theme choice persists</span>
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-accent animate-ping" />
+            <span>Kushtia, Bangladesh (UTC+6)</span>
           </div>
 
           <div>

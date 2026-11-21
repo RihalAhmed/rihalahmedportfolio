@@ -21,8 +21,12 @@ export default function IntroStatement() {
               {subtext}
             </p>
             <div className="pt-4">
-              <Button href="/about" variant="secondary">
-                Read full background & timeline
+              <Button
+                href="/about"
+                variant="primary"
+                className="w-full justify-center min-h-[56px] text-base font-semibold shadow-glow-sm hover:shadow-glow"
+              >
+                Read Full Background &amp; Timeline
               </Button>
             </div>
           </div>

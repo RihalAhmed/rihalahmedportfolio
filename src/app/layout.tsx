@@ -82,16 +82,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Prevent dark/light flash per DESIGN.md Section 8
+  // Permanently dark theme per user request
   const themeInitScript = `
     (function() {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.documentElement.classList.add('dark');
       try {
-        var stored = localStorage.getItem('theme');
-        var theme = stored ? stored : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-        document.documentElement.setAttribute('data-theme', theme);
-      } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
+        localStorage.setItem('theme', 'dark');
+      } catch (e) {}
     })();
   `;
 

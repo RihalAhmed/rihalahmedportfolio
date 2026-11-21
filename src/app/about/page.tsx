@@ -54,7 +54,7 @@ export default function AboutPage() {
               I&apos;m Rihal Ahmed — a multidisciplinary digital professional working across design, technology, and business. From crafting high-performing websites and digital products to exploring AI-powered solutions, growth strategies, and new ventures, I turn ideas into meaningful digital experiences that create real-world impact.
             </p>
             <p className="text-base md:text-lg text-text-muted leading-relaxed">
-              Self-taught since 2019 in Sylhet, Bangladesh. Former agency founder at DevGrids, remote agency builder, and independent creative technologist. I understand both the high aesthetic craft and the commercial realities of running a business.
+              Self-taught since 2019 in Kushtia, Bangladesh. Former agency founder at DevGrids, remote agency builder, and independent creative technologist. I understand both the high aesthetic craft and the commercial realities of running a business.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-4">
@@ -85,7 +85,7 @@ export default function AboutPage() {
               <div className="absolute bottom-4 left-4 right-4 p-4 rounded-img bg-bg/85 backdrop-blur-md border border-border flex items-center justify-between">
                 <div>
                   <p className="font-medium text-text text-sm">Rihal Ahmed</p>
-                  <p className="text-xs text-text-muted">Sylhet, Bangladesh (UTC+6)</p>
+                  <p className="text-xs text-text-muted">Kushtia, Bangladesh (UTC+6)</p>
                 </div>
                 <div className="w-2.5 h-2.5 rounded-full bg-accent animate-ping" />
               </div>
