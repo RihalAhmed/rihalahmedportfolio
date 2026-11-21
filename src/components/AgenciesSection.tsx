@@ -1,14 +1,75 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Play, Pause, Sparkles, Building2, Users, Mic, ExternalLink, ShieldAlert } from "lucide-react";
-import Button from "./Button";
+import { ArrowUpRight, Play, Pause, Building2, ShieldAlert } from "lucide-react";
 import agenciesData from "../../content/agencies.json";
 
-export default function AgenciesSection() {
-  const [playingVideo, setPlayingVideo] = useState(false);
+function AgencyVideoPlayer({
+  src,
+  poster,
+}: {
+  src: string;
+  poster?: string;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
 
+  const togglePlay = () => {
+    if (!videoRef.current) return;
+    if (isPlaying) {
+      videoRef.current.pause();
+    } else {
+      videoRef.current.play();
+    }
+  };
+
+  return (
+    <div className="relative w-full aspect-[16/9] rounded-card overflow-hidden bg-black border border-border shadow-dark flex items-center justify-center group select-none">
+      {/* Ambient background blur */}
+      {poster && (
+        <div
+          className="absolute inset-0 bg-cover bg-center blur-2xl opacity-35 scale-110 pointer-events-none"
+          style={{ backgroundImage: `url(${poster})` }}
+        />
+      )}
+
+      {/* Main Crisp Video */}
+      <video
+        ref={videoRef}
+        src={src}
+        poster={poster}
+        playsInline
+        preload="metadata"
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        onEnded={() => setIsPlaying(false)}
+        onClick={togglePlay}
+        className="relative z-10 w-full h-full object-contain cursor-pointer"
+      />
+
+      {/* Single Play / Pause Button */}
+      <button
+        type="button"
+        onClick={togglePlay}
+        aria-label={isPlaying ? "Pause video" : "Play video"}
+        className={`absolute z-20 w-16 h-16 md:w-20 md:h-20 rounded-full bg-accent text-white flex items-center justify-center shadow-glow transition-all duration-300 cursor-pointer ${
+          isPlaying
+            ? "opacity-0 group-hover:opacity-90 scale-90 group-hover:scale-100"
+            : "opacity-100 scale-100 hover:scale-105"
+        }`}
+      >
+        {isPlaying ? (
+          <Pause className="w-7 h-7 md:w-8 md:h-8 fill-white" />
+        ) : (
+          <Play className="w-7 h-7 md:w-8 md:h-8 fill-white ml-1" />
+        )}
+      </button>
+    </div>
+  );
+}
+
+export default function AgenciesSection() {
   return (
     <section id="agencies" className="w-full py-24 md:py-36 px-6 md:px-12 border-t border-border bg-bg">
       <div className="max-w-content mx-auto">
@@ -36,7 +97,7 @@ export default function AgenciesSection() {
 
         {/* Agencies Grid */}
         <div className="space-y-16 md:space-y-24">
-          {agenciesData.map((agency, index) => {
+          {agenciesData.map((agency) => {
             const isWatchAgency = agency.id === "the-luxury-watch-agency";
 
             return (
@@ -95,7 +156,7 @@ export default function AgenciesSection() {
                 </div>
 
                 {/* Main Agency Content Body: 2 Columns */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                   {/* Left Column: Mission, Pitch & Social Links */}
                   <div className="lg:col-span-6 space-y-6">
                     <div className="space-y-3">
@@ -175,141 +236,77 @@ export default function AgenciesSection() {
                     </div>
                   </div>
 
-                  {/* Right Column: Visual Showcase & Media Moments */}
+                  {/* Right Column: Visual Showcase or Dedicated 16:9 Video Player */}
                   <div className="lg:col-span-6 space-y-6">
-                    {/* Visual Portfolio Gallery */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {agency.portfolioImages.map((img, imgIdx) => (
-                        <div
-                          key={imgIdx}
-                          className={`relative aspect-[16/10] rounded-img overflow-hidden bg-bg border border-border shadow-md group ${
-                            agency.portfolioImages.length === 1 ? "sm:col-span-2 aspect-[16/9]" : ""
-                          }`}
-                        >
-                          <Image
-                            src={img}
-                            alt={`${agency.name} Portfolio`}
-                            fill
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Special Feature 1: The Luxury Watch Agency Instagram Video Feature */}
-                    {isWatchAgency && agency.videoFeature && (
-                      <div className="rounded-card bg-bg border border-border p-6 shadow-dark space-y-4">
-                        <div className="flex items-center justify-between pb-3 border-b border-border">
-                          <div className="flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-accent animate-ping" />
-                            <span className="mono-label text-xs text-accent font-semibold">
-                              Featured Founder Reel
-                            </span>
+                    {isWatchAgency && (agency as any).video ? (
+                      <AgencyVideoPlayer
+                        src={(agency as any).video.src}
+                        poster={(agency as any).video.poster}
+                      />
+                    ) : (
+                      <>
+                        {/* Visual Portfolio Gallery */}
+                        {agency.portfolioImages && agency.portfolioImages.length > 0 && (
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            {agency.portfolioImages.map((img, imgIdx) => (
+                              <div
+                                key={imgIdx}
+                                className={`relative aspect-[16/10] rounded-img overflow-hidden bg-bg border border-border shadow-md group ${
+                                  agency.portfolioImages.length === 1 ? "sm:col-span-2 aspect-[16/9]" : ""
+                                }`}
+                              >
+                                <Image
+                                  src={img}
+                                  alt={`${agency.name} Portfolio`}
+                                  fill
+                                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                />
+                              </div>
+                            ))}
                           </div>
-                          <span className="text-xs font-mono text-text-faint">Instagram Reel</span>
-                        </div>
+                        )}
 
-                        <div className="space-y-2">
-                          <h5 className="text-base font-medium text-text leading-snug">
-                            {agency.videoFeature.title}
-                          </h5>
-                          <p className="text-xs md:text-sm text-text-muted leading-relaxed">
-                            {agency.videoFeature.description}
-                          </p>
-                        </div>
-
-                        {/* Interactive Video Player / Reel Embed Container */}
-                        <div className="pt-2">
-                          {playingVideo ? (
-                            <div className="relative w-full aspect-[9/16] sm:aspect-[16/9] rounded-img overflow-hidden bg-black border border-border">
-                              <iframe
-                                src="https://www.instagram.com/p/DcRKexOT64D/embed/"
-                                className="w-full h-full border-0"
-                                allowFullScreen
-                                scrolling="no"
-                              />
-                              <button
-                                onClick={() => setPlayingVideo(false)}
-                                className="absolute top-3 right-3 z-20 px-3 py-1 rounded-pill bg-black/80 text-white font-mono text-xs border border-white/20 hover:bg-black"
-                              >
-                                Close Video
-                              </button>
-                            </div>
-                          ) : (
-                            <div className="flex items-center justify-between p-4 rounded-img bg-surface border border-border hover:border-accent/60 transition-colors">
-                              <div className="flex items-center gap-3">
-                                <button
-                                  type="button"
-                                  onClick={() => setPlayingVideo(true)}
-                                  className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center shadow-glow-sm hover:scale-105 transition-transform shrink-0"
-                                  aria-label="Play Instagram Video"
+                        {/* Special Feature 2: DevGrids Facebook Social Proof & Keynote Moments */}
+                        {!isWatchAgency && (agency as any).socialMoments && (
+                          <div className="space-y-3">
+                            <p className="mono-label text-xs text-text-faint">
+                              Founder Keynote & Team Moments:
+                            </p>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                              {(agency as any).socialMoments.map((moment: any, mIdx: number) => (
+                                <a
+                                  key={mIdx}
+                                  href={moment.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="p-4 rounded-img bg-bg border border-border hover:border-accent/60 transition-all group flex flex-col justify-between space-y-3"
                                 >
-                                  <Play className="w-4 h-4 fill-white ml-0.5" />
-                                </button>
-                                <div>
-                                  <p className="text-xs font-medium text-text">
-                                    Watch Rihal explain luxury watch web design
-                                  </p>
-                                  <p className="text-[11px] text-text-faint font-mono">
-                                    Hosted on Instagram (@theluxurywatchagency)
-                                  </p>
-                                </div>
-                              </div>
+                                  <div className="space-y-1.5">
+                                    <div className="flex items-center justify-between">
+                                      <span className="mono-label text-[10px] text-accent">
+                                        {moment.type}
+                                      </span>
+                                      <ArrowUpRight className="w-3.5 h-3.5 text-text-faint group-hover:text-accent transition-colors" />
+                                    </div>
+                                    <h6 className="text-xs font-semibold text-text group-hover:text-accent transition-colors">
+                                      {moment.title}
+                                    </h6>
+                                    <p className="text-xs text-text-muted italic line-clamp-2">
+                                      “{moment.quote}”
+                                    </p>
+                                  </div>
 
-                              <a
-                                href={agency.videoFeature.instagramUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hidden sm:inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:underline"
-                              >
-                                <span>Watch on Instagram</span>
-                                <ExternalLink className="w-3.5 h-3.5" />
-                              </a>
+                                  <div className="flex flex-wrap gap-1 text-[10px] font-mono text-text-faint">
+                                    {moment.tags.slice(0, 2).map((t: string, ti: number) => (
+                                      <span key={ti}>{t}</span>
+                                    ))}
+                                  </div>
+                                </a>
+                              ))}
                             </div>
-                          )}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Special Feature 2: DevGrids Facebook Social Proof & Keynote Moments */}
-                    {!isWatchAgency && agency.socialMoments && (
-                      <div className="space-y-3">
-                        <p className="mono-label text-xs text-text-faint">
-                          Founder Keynote & Team Moments:
-                        </p>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          {agency.socialMoments.map((moment, mIdx) => (
-                            <a
-                              key={mIdx}
-                              href={moment.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="p-4 rounded-img bg-bg border border-border hover:border-accent/60 transition-all group flex flex-col justify-between space-y-3"
-                            >
-                              <div className="space-y-1.5">
-                                <div className="flex items-center justify-between">
-                                  <span className="mono-label text-[10px] text-accent">
-                                    {moment.type}
-                                  </span>
-                                  <ArrowUpRight className="w-3.5 h-3.5 text-text-faint group-hover:text-accent transition-colors" />
-                                </div>
-                                <h6 className="text-xs font-semibold text-text group-hover:text-accent transition-colors">
-                                  {moment.title}
-                                </h6>
-                                <p className="text-xs text-text-muted italic line-clamp-2">
-                                  “{moment.quote}”
-                                </p>
-                              </div>
-
-                              <div className="flex flex-wrap gap-1 text-[10px] font-mono text-text-faint">
-                                {moment.tags.slice(0, 2).map((t, ti) => (
-                                  <span key={ti}>{t}</span>
-                                ))}
-                              </div>
-                            </a>
-                          ))}
-                        </div>
-                      </div>
+                          </div>
+                        )}
+                      </>
                     )}
                   </div>
                 </div>

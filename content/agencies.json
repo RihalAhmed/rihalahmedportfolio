@@ -23,17 +23,11 @@
     "isWebsiteActive": true,
     "linkedinUrl": "https://www.linkedin.com/company/the-luxury-watch-agency/",
     "instagramUrl": "https://www.instagram.com/theluxurywatchagency/",
-    "videoFeature": {
-      "title": "Why a Luxury Watch's Digital Presence Must Match Its Craftsmanship",
-      "author": "Rihal Ahmed",
-      "instagramUrl": "https://www.instagram.com/p/DcRKexOT64D/",
-      "embedUrl": "https://www.instagram.com/p/DcRKexOT64D/embed",
-      "description": "Watch Rihal Ahmed break down how a $3,000 to $30,000 timepiece requires an online boutique experience that builds trust, commands desire, and closes sales without saying a word."
+    "video": {
+      "src": "/videos/luxury-watch-agency.mp4",
+      "poster": "/videos/luxury-watch-agency-poster.jpg"
     },
-    "portfolioImages": [
-      "/images/agencies/watch-portfolio-1.png",
-      "/images/agencies/watch-portfolio-2.png"
-    ]
+    "portfolioImages": []
   },
   {
     "id": "devgrids-web-agency",
