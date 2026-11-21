@@ -20,7 +20,7 @@
 - **Brand angle:** "The designer who ships."
 - **Tone of voice:** Confident, direct, a little restless, human. Never corporate, never salesy.
 - **Location / timezone:** Sylhet, Bangladesh, UTC+6. Works with international clients (mainly US and UK).
-- **Contact:** hello@rihal.design / rihal@devgrids.com, LinkedIn: linkedin.com/in/rihalahmed, GitHub: github.com/rihalahmed, X/Twitter: @rihalahmed
+- **Contact:** rihalahmed10@gmail.com, LinkedIn: linkedin.com/in/rihalahmed, GitHub: github.com/rihalahmed, X/Twitter: @rihalahmed
 - **Availability status:** "Available for work" (single config value, can be switched off)
 
 ### Short bio (use and refine)

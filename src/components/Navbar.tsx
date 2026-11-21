@@ -42,38 +42,17 @@ export default function Navbar() {
   return (
     <>
       <header className="fixed top-6 left-6 right-6 md:left-12 md:right-12 z-50 pointer-events-none flex items-center justify-between">
-        {/* Floating pill pinned top-left per DESIGN.md */}
+        {/* Floating Menu pill pinned top-left */}
         <div className="pointer-events-auto">
-          <div className="flex items-center p-1.5 pl-3 pr-2 rounded-pill bg-surface/85 backdrop-blur-[14px] border border-border shadow-dark text-text transition-all duration-300">
-            {/* Logo mark + Name -> Navigates to Homepage */}
-            <Link
-              href="/"
-              onClick={() => setIsMenuOpen(false)}
-              aria-label="Go to homepage"
-              className="flex items-center gap-3 py-1 pr-2 rounded-pill hover:opacity-80 transition-opacity group cursor-pointer"
-            >
-              <div className="w-6 h-6 rounded-full bg-accent flex items-center justify-center text-white font-mono text-xs font-bold shadow-glow-sm group-hover:scale-105 transition-transform">
-                R
-              </div>
-              <span className="font-sans font-medium text-sm tracking-tight text-text">
-                {siteConfig.name}
-              </span>
-            </Link>
-
-            {/* Subtle Divider */}
-            <span className="w-px h-4 bg-border mx-1" />
-
-            {/* Menu trigger button -> Only clicking this opens the menu */}
-            <button
-              type="button"
-              onClick={() => setIsMenuOpen(true)}
-              aria-label="Open navigation menu"
-              className="flex items-center gap-1.5 py-1.5 px-2.5 rounded-pill hover:bg-surface-hover text-text-muted hover:text-text transition-all duration-200 group cursor-pointer"
-            >
-              <span className="mono-label text-[11px] hidden sm:inline">Menu</span>
-              <Menu className="w-4 h-4 transition-transform group-hover:rotate-90 duration-300" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen(true)}
+            aria-label="Open navigation menu"
+            className="flex items-center gap-2.5 px-4 py-2.5 rounded-pill bg-surface/85 hover:bg-surface-hover backdrop-blur-[14px] border border-border shadow-dark text-text hover:text-accent transition-all duration-300 ease-spring group cursor-pointer"
+          >
+            <span className="mono-label text-[12px] uppercase tracking-wider font-semibold">Menu</span>
+            <Menu className="w-4 h-4 text-accent transition-transform group-hover:rotate-90 duration-300" />
+          </button>
         </div>
 
         {/* Top-right quick actions: Command Palette trigger & theme switch */}

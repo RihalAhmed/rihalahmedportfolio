@@ -17,17 +17,17 @@ export default function Marquee({
   const repeated = [...items, ...items, ...items];
 
   return (
-    <div className={`w-full overflow-hidden marquee-mask py-4 select-none ${className}`}>
+    <div className={`w-full overflow-hidden marquee-mask py-1 select-none ${className}`}>
       <div className="animate-marquee flex items-center gap-8 md:gap-14">
         {repeated.map((item, idx) => (
           <div
             key={idx}
             className="flex items-center gap-8 md:gap-14 shrink-0"
           >
-            <span className="font-mono text-xs md:text-sm tracking-widest uppercase font-semibold text-text-faint hover:text-accent transition-colors duration-200">
+            <span className="font-mono text-xs md:text-sm tracking-widest uppercase font-semibold text-text-muted hover:text-accent transition-colors duration-200">
               {item}
             </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-accent/50" />
+            <span className="w-1.5 h-1.5 rounded-full bg-accent/60" />
           </div>
         ))}
       </div>

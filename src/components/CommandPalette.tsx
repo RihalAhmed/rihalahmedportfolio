@@ -49,7 +49,7 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
   if (!isOpen) return null;
 
   const copyEmail = () => {
-    navigator.clipboard.writeText("hello@rihal.design");
+    navigator.clipboard.writeText("rihalahmed10@gmail.com");
     setCopied(true);
     setTimeout(() => {
       setCopied(false);
