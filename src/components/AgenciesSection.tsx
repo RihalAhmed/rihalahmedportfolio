@@ -29,7 +29,7 @@ function AgencyVideoPlayer({
   };
 
   return (
-    <div className="relative w-full max-w-[340px] sm:max-w-[380px] md:max-w-[420px] aspect-[9/16] mx-auto rounded-card overflow-hidden bg-black border border-border shadow-dark flex items-center justify-center group select-none">
+    <div className="relative w-full max-w-[250px] sm:max-w-[260px] md:max-w-[275px] aspect-[9/16] mx-auto lg:mr-0 lg:ml-auto rounded-card overflow-hidden bg-black border border-border shadow-dark flex items-center justify-center group select-none">
       {/* 9:16 Vertical Video (No ambient blur, crisp full player) */}
       <video
         ref={videoRef}
@@ -49,16 +49,16 @@ function AgencyVideoPlayer({
         type="button"
         onClick={togglePlay}
         aria-label={isPlaying ? "Pause video" : "Play video"}
-        className={`absolute z-20 w-16 h-16 md:w-20 md:h-20 rounded-full bg-accent text-white flex items-center justify-center shadow-glow transition-all duration-300 cursor-pointer ${
+        className={`absolute z-20 w-14 h-14 md:w-16 md:h-16 rounded-full bg-accent text-white flex items-center justify-center shadow-glow transition-all duration-300 cursor-pointer ${
           isPlaying
             ? "opacity-0 group-hover:opacity-95 scale-90 group-hover:scale-100"
             : "opacity-100 scale-100 hover:scale-105"
         }`}
       >
         {isPlaying ? (
-          <Pause className="w-7 h-7 md:w-8 md:h-8 fill-white" />
+          <Pause className="w-6 h-6 md:w-7 md:h-7 fill-white" />
         ) : (
-          <Play className="w-7 h-7 md:w-8 md:h-8 fill-white ml-1" />
+          <Play className="w-6 h-6 md:w-7 md:h-7 fill-white ml-0.5" />
         )}
       </button>
     </div>
@@ -151,10 +151,10 @@ export default function AgenciesSection() {
                   </div>
                 </div>
 
-                {/* Main Agency Content Body: 2 Columns */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-                  {/* Left Column: Mission, Pitch & Social Links */}
-                  <div className="lg:col-span-6 space-y-6">
+                {/* Main Agency Content Body: 2 Columns (70/30 for watch agency, 50/50 for devgrids) */}
+                <div className={`grid grid-cols-1 gap-10 lg:gap-12 items-start lg:grid-cols-12`}>
+                  {/* Left Column: Mission, Pitch & Social Links (~70% width for watch agency) */}
+                  <div className={`${isWatchAgency ? "lg:col-span-8" : "lg:col-span-6"} space-y-6`}>
                     <div className="space-y-3">
                       <h4 className="text-lg md:text-xl font-medium text-text">
                         {agency.tagline}
@@ -232,8 +232,8 @@ export default function AgenciesSection() {
                     </div>
                   </div>
 
-                  {/* Right Column: Visual Showcase or Dedicated 16:9 Video Player */}
-                  <div className="lg:col-span-6 space-y-6">
+                  {/* Right Column: Visual Showcase or Dedicated 9:16 Video Player (~30% width for watch agency) */}
+                  <div className={`${isWatchAgency ? "lg:col-span-4 flex justify-center lg:justify-end" : "lg:col-span-6 space-y-6"}`}>
                     {isWatchAgency && (agency as any).video ? (
                       <AgencyVideoPlayer
                         src={(agency as any).video.src}
