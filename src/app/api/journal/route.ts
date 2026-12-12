@@ -80,12 +80,15 @@ export async function POST(req: Request) {
     };
 
     const updatedPosts = [newPost, ...posts];
-    await saveJournalPosts(updatedPosts);
+    const saveResult = await saveJournalPosts(updatedPosts);
 
-    return NextResponse.json({ post: newPost, posts: updatedPosts }, { status: 201 });
-  } catch (err) {
+    return NextResponse.json({ post: newPost, posts: updatedPosts, mode: saveResult.mode }, { status: 201 });
+  } catch (err: any) {
     console.error("Failed to create post:", err);
-    return NextResponse.json({ error: "Failed to publish blog post." }, { status: 500 });
+    return NextResponse.json(
+      { error: err?.message || "Failed to publish blog post." },
+      { status: 500 }
+    );
   }
 }
 
@@ -139,12 +142,15 @@ export async function PUT(req: Request) {
 
     const updatedPosts = [...posts];
     updatedPosts[index] = updatedPost;
-    await saveJournalPosts(updatedPosts);
+    const saveResult = await saveJournalPosts(updatedPosts);
 
-    return NextResponse.json({ post: updatedPost, posts: updatedPosts });
-  } catch (err) {
+    return NextResponse.json({ post: updatedPost, posts: updatedPosts, mode: saveResult.mode });
+  } catch (err: any) {
     console.error("Failed to update post:", err);
-    return NextResponse.json({ error: "Failed to update blog post." }, { status: 500 });
+    return NextResponse.json(
+      { error: err?.message || "Failed to update blog post." },
+      { status: 500 }
+    );
   }
 }
 
@@ -164,10 +170,13 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ error: "Post not found." }, { status: 404 });
     }
 
-    await saveJournalPosts(updatedPosts);
-    return NextResponse.json({ posts: updatedPosts });
-  } catch (err) {
+    const saveResult = await saveJournalPosts(updatedPosts);
+    return NextResponse.json({ posts: updatedPosts, mode: saveResult.mode });
+  } catch (err: any) {
     console.error("Failed to delete post:", err);
-    return NextResponse.json({ error: "Failed to delete blog post." }, { status: 500 });
+    return NextResponse.json(
+      { error: err?.message || "Failed to delete blog post." },
+      { status: 500 }
+    );
   }
 }
