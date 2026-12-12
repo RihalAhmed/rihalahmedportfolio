@@ -2,9 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { Search, ArrowRight, Sun, Moon, Copy, Check, FileText, Briefcase, BookOpen, Layers, X } from "lucide-react";
-import { useTheme } from "./ThemeProvider";
-import projectsData from "../../content/projects.json";
+import { Search, ArrowRight, Copy, Check, FileText, BookOpen, Layers, X, PenSquare } from "lucide-react";
 import journalData from "../../content/journal.json";
 
 interface CommandPaletteProps {
@@ -15,7 +13,6 @@ interface CommandPaletteProps {
 export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState(false);
-  const { theme, toggleTheme } = useTheme();
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -59,22 +56,16 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
 
   const pages = [
     { name: "Home", href: "/", icon: Layers },
-    { name: "Selected Work", href: "/work", icon: Briefcase },
     { name: "About & Story", href: "/about", icon: FileText },
     { name: "Services & Retainers", href: "/services", icon: Layers },
     { name: "Journal & Articles", href: "/journal", icon: BookOpen },
+    { name: "Blog Studio Admin", href: "/admin", icon: PenSquare },
     { name: "Contact & Booking", href: "/contact", icon: ArrowRight },
     { name: "Ventures", href: "/ventures", icon: Layers },
   ];
 
   const filteredPages = pages.filter((p) =>
     p.name.toLowerCase().includes(query.toLowerCase())
-  );
-
-  const filteredProjects = projectsData.filter(
-    (p) =>
-      p.title.toLowerCase().includes(query.toLowerCase()) ||
-      p.category.toLowerCase().includes(query.toLowerCase())
   );
 
   const filteredPosts = journalData.filter(
@@ -122,15 +113,11 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
               <p className="mono-label text-text-faint px-3 mb-2">Quick Actions</p>
               <div className="grid grid-cols-2 gap-2">
                 <button
-                  onClick={toggleTheme}
+                  onClick={() => navigateTo("/admin")}
                   className="flex items-center gap-3 px-3 py-2.5 rounded-chip hover:bg-surface-hover text-text text-sm transition-colors text-left"
                 >
-                  {theme === "dark" ? (
-                    <Sun className="w-4 h-4 text-accent" />
-                  ) : (
-                    <Moon className="w-4 h-4 text-accent" />
-                  )}
-                  <span>Toggle {theme === "dark" ? "Light" : "Dark"} Mode</span>
+                  <PenSquare className="w-4 h-4 text-accent" />
+                  <span>Write New Blog Post</span>
                 </button>
                 <button
                   onClick={copyEmail}
@@ -170,34 +157,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
                     </button>
                   );
                 })}
-              </div>
-            </div>
-          )}
-
-          {/* Projects */}
-          {filteredProjects.length > 0 && (
-            <div>
-              <p className="mono-label text-text-faint px-3 mb-2">Projects</p>
-              <div className="space-y-1">
-                {filteredProjects.map((p) => (
-                  <button
-                    key={p.slug}
-                    onClick={() => navigateTo(`/work/${p.slug}`)}
-                    className="w-full flex items-center justify-between px-3 py-2.5 rounded-chip hover:bg-surface-hover text-text text-sm transition-colors group text-left"
-                  >
-                    <div>
-                      <div className="font-medium text-text group-hover:text-accent transition-colors">
-                        {p.title}
-                      </div>
-                      <div className="text-xs text-text-muted line-clamp-1">
-                        {p.subtitle}
-                      </div>
-                    </div>
-                    <span className="mono-label text-[10px] bg-bg px-2 py-0.5 rounded-full border border-border">
-                      {p.category}
-                    </span>
-                  </button>
-                ))}
               </div>
             </div>
           )}

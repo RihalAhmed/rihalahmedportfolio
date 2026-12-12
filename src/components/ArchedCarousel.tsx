@@ -71,7 +71,7 @@ function ConferenceVideoPlayer() {
   };
 
   return (
-    <div className="relative w-full max-w-4xl mx-auto aspect-[16/9] rounded-card overflow-hidden bg-black border border-border shadow-dark flex items-center justify-center group select-none my-12 sm:my-16">
+    <div className="relative w-full max-w-4xl mx-auto aspect-[16/9] rounded-card overflow-hidden bg-black border border-border shadow-dark flex items-center justify-center group select-none my-6 sm:my-8">
       {/* 16:9 Widescreen Video */}
       <video
         ref={videoRef}
@@ -123,16 +123,16 @@ export default function ArchedCarousel() {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   return (
-    <section className="relative w-full py-28 md:py-40 px-6 md:px-12 overflow-hidden bg-bg border-t border-border">
+    <section className="relative w-full py-12 md:py-16 px-6 md:px-12 overflow-hidden bg-bg border-t border-border">
       {/* Subtle radial glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-accent/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-content mx-auto flex flex-col items-center text-center relative z-10">
         {/* Section Pill */}
-        <span className="mono-label text-accent mb-8">Visual Gallery</span>
+        <span className="mono-label text-accent mb-4 md:mb-6">Visual Gallery</span>
 
-        {/* Fanned Arc Carousel Container with Bigger Picture Boxes */}
-        <div className="relative w-full max-w-6xl h-[340px] sm:h-[420px] md:h-[500px] lg:h-[540px] flex items-center justify-center mb-8 sm:mb-12">
+        {/* Fanned Arc Carousel Container with Bigger, Crisp Picture Boxes */}
+        <div className="relative w-full max-w-6xl h-[230px] sm:h-[280px] md:h-[320px] lg:h-[350px] flex items-center justify-center mb-4 sm:mb-6">
           {galleryMoments.map((item, idx) => {
             const config = arcConfig[idx] || { rotate: 0, y: 0, zIndex: 10 };
             const isHovered = hoveredIdx === idx;
@@ -143,25 +143,27 @@ export default function ArchedCarousel() {
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
                 data-cursor="View"
-                className="absolute transition-all duration-500 ease-spring"
+                className="absolute transition-all duration-500 ease-spring will-change-transform"
                 style={{
                   transform: `translateX(${(idx - 2.5) * 115}px) translateY(${
-                    isHovered ? config.y - 28 : config.y
+                    isHovered ? config.y - 24 : config.y
                   }px) rotate(${isHovered ? 0 : config.rotate}deg) scale(${
-                    isHovered ? 1.15 : 1
+                    isHovered ? 1.12 : 1
                   })`,
                   zIndex: isHovered ? 50 : config.zIndex,
+                  backfaceVisibility: "hidden",
                 }}
               >
                 <div
-                  className="block relative w-[210px] sm:w-[270px] md:w-[320px] lg:w-[350px] aspect-[4/3] rounded-card overflow-hidden shadow-dark border border-border group bg-surface cursor-pointer"
+                  className="block relative w-[200px] sm:w-[260px] md:w-[310px] lg:w-[345px] aspect-[4/3] rounded-card overflow-hidden shadow-dark border border-border group bg-surface cursor-pointer"
                 >
                   <Image
                     src={item.src}
                     alt={item.title}
                     fill
-                    className="object-cover transition-transform duration-700 ease-spring group-hover:scale-105"
-                    sizes="(max-width: 768px) 240px, 360px"
+                    quality={95}
+                    className="object-cover object-top transition-transform duration-700 ease-spring group-hover:scale-105"
+                    sizes="(max-width: 768px) 640px, 1080px"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 text-left">
                     <p className="text-white text-sm font-medium tracking-wide">
@@ -179,19 +181,16 @@ export default function ArchedCarousel() {
         <ConferenceVideoPlayer />
 
         {/* CTA Headline & Description below video */}
-        <div className="max-w-2xl space-y-5 pt-4">
+        <div className="max-w-2xl space-y-4 pt-2">
           <h2 className="text-3xl sm:text-4xl md:text-6xl font-medium tracking-tight text-text leading-tight">
             Let’s create something exceptional.
           </h2>
           <p className="text-text-muted text-base md:text-lg leading-relaxed">
             Your brand deserves more than an off-the-shelf template. Let’s engineer a memorable digital flagship that commands respect and converts.
           </p>
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button href="/contact" variant="primary">
               Book a Strategy Call
-            </Button>
-            <Button href="/work" variant="secondary">
-              Explore All Projects
             </Button>
           </div>
         </div>

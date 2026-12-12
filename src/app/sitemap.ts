@@ -1,9 +1,12 @@
 import { MetadataRoute } from "next";
 import projectsData from "../../content/projects.json";
-import journalData from "../../content/journal.json";
+import { getJournalPosts } from "@/lib/journal";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://rihal.design";
+  const journalData = await getJournalPosts();
 
   const staticRoutes = [
     "",
@@ -36,4 +39,3 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [...staticRoutes, ...projectRoutes, ...journalRoutes];
 }
-

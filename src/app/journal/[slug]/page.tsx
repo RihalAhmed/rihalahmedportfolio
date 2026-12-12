@@ -5,21 +5,17 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Clock, Calendar, User } from "lucide-react";
 import ReadingProgressBar from "@/components/ReadingProgressBar";
 import CodeBlock from "@/components/CodeBlock";
-import journalData from "../../../../content/journal.json";
+import { getJournalPosts, getJournalPostBySlug, type JournalGalleryImage } from "@/lib/journal";
+
+export const dynamic = "force-dynamic";
 
 interface JournalPostProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  return journalData.map((post) => ({
-    slug: post.slug,
-  }));
-}
-
 export async function generateMetadata({ params }: JournalPostProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = journalData.find((p) => p.slug === slug);
+  const post = await getJournalPostBySlug(slug);
   if (!post) return { title: "Article Not Found" };
 
   return {
@@ -35,15 +31,162 @@ export async function generateMetadata({ params }: JournalPostProps): Promise<Me
   };
 }
 
+function ImageGroupBlock({ images }: { images: JournalGalleryImage[] }) {
+  if (images.length === 0) return null;
+
+  if (images.length === 1) {
+    const img = images[0];
+    return (
+      <figure className="my-8 space-y-2.5">
+        <div className="relative w-full aspect-[16/10] rounded-card overflow-hidden bg-surface border border-border shadow-dark">
+          <Image
+            src={img.url}
+            alt={img.caption || "Article visual"}
+            fill
+            unoptimized
+            className="object-cover"
+          />
+        </div>
+        {img.caption && (
+          <figcaption className="text-xs font-mono text-text-faint text-center">
+            {img.caption}
+          </figcaption>
+        )}
+      </figure>
+    );
+  }
+
+  return (
+    <div className="my-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {images.map((img, i) => (
+        <figure key={i} className="space-y-2">
+          <div className="relative w-full aspect-[4/3] rounded-img overflow-hidden bg-surface border border-border shadow-dark">
+            <Image
+              src={img.url}
+              alt={img.caption || `Article visual ${i + 1}`}
+              fill
+              unoptimized
+              className="object-cover"
+            />
+          </div>
+          {img.caption && (
+            <figcaption className="text-xs font-mono text-text-faint">
+              {img.caption}
+            </figcaption>
+          )}
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+function renderBlock(block: string, idx: number, isLead: boolean) {
+  if (block.startsWith("```")) {
+    const lines = block.split("\n");
+    const lang = lines[0].replace("```", "").trim() || "text";
+    const code = lines.slice(1, lines[lines.length - 1] === "```" ? -1 : undefined).join("\n");
+    return <CodeBlock key={`block-${idx}`} language={lang} code={code} />;
+  }
+
+  if (block.startsWith("### ")) {
+    return (
+      <h2
+        key={`block-${idx}`}
+        className="text-2xl md:text-3xl font-medium tracking-tight text-text pt-6"
+      >
+        {block.replace("### ", "")}
+      </h2>
+    );
+  }
+
+  if (block.startsWith("## ")) {
+    return (
+      <h2
+        key={`block-${idx}`}
+        className="text-2xl md:text-3xl font-medium tracking-tight text-text pt-6"
+      >
+        {block.replace("## ", "")}
+      </h2>
+    );
+  }
+
+  return (
+    <p
+      key={`block-${idx}`}
+      className={
+        isLead
+          ? "text-lg md:text-xl font-normal text-text leading-relaxed"
+          : "text-base md:text-lg text-text-muted leading-relaxed whitespace-pre-line"
+      }
+    >
+      {block}
+    </p>
+  );
+}
+
 export default async function JournalPostPage({ params }: JournalPostProps) {
   const { slug } = await params;
-  const post = journalData.find((p) => p.slug === slug);
+  const allPosts = await getJournalPosts();
+  const post = allPosts.find((p) => p.slug === slug);
 
   if (!post) {
     notFound();
   }
 
-  const related = journalData.filter((p) => p.slug !== slug).slice(0, 2);
+  const related = allPosts.filter((p) => p.slug !== slug).slice(0, 2);
+  const blocks = post.content.split(/\n\s*\n/).filter(Boolean);
+  const galleryImages = post.images || [];
+  const imageLayout = post.imageLayout || "auto";
+
+  // Build auto-placed editorial image groups when layout is "auto"
+  const imageGroups: JournalGalleryImage[][] = [];
+  if (galleryImages.length > 0 && imageLayout === "auto") {
+    let cursor = 0;
+    while (cursor < galleryImages.length) {
+      const remaining = galleryImages.length - cursor;
+      // Pair images together when there are 3+ total images and >= 2 remaining after a hero highlight
+      if (galleryImages.length >= 3 && cursor > 0 && remaining >= 2) {
+        imageGroups.push(galleryImages.slice(cursor, cursor + 2));
+        cursor += 2;
+      } else {
+        imageGroups.push([galleryImages[cursor]]);
+        cursor += 1;
+      }
+    }
+  }
+
+  // Pick natural paragraph checkpoints (avoid placing right after a heading)
+  const insertionMap = new Map<number, JournalGalleryImage[]>();
+  const trailingImages: JournalGalleryImage[] = [];
+
+  if (imageLayout === "auto" && imageGroups.length > 0) {
+    const validSlots: number[] = [];
+    blocks.forEach((b, i) => {
+      if (!b.startsWith("##") && !b.startsWith("```") && i < blocks.length - 1) {
+        validSlots.push(i);
+      }
+    });
+
+    if (validSlots.length === 0) {
+      imageGroups.forEach((g) => trailingImages.push(...g));
+    } else {
+      imageGroups.forEach((group, gIdx) => {
+        if (gIdx < validSlots.length) {
+          const slotPick =
+            validSlots[
+              Math.min(
+                validSlots.length - 1,
+                Math.floor(((gIdx + 1) * validSlots.length) / (imageGroups.length + 1))
+              )
+            ];
+          const existing = insertionMap.get(slotPick) || [];
+          insertionMap.set(slotPick, [...existing, ...group]);
+        } else {
+          trailingImages.push(...group);
+        }
+      });
+    }
+  }
 
   // Article JSON-LD structured data
   const jsonLd = {
@@ -124,7 +267,8 @@ export default async function JournalPostPage({ params }: JournalPostProps) {
               src={post.coverImage}
               alt={post.title}
               fill
-              priority
+              unoptimized
+              preload
               className="object-cover"
               sizes="(max-width: 1240px) 100vw, 1240px"
             />
@@ -146,7 +290,7 @@ export default async function JournalPostPage({ params }: JournalPostProps) {
                   </div>
                 </div>
                 <p className="text-xs text-text-muted leading-relaxed pt-2">
-                  Founder of DevGrids Web Agency. Builds custom digital flagships with sub-second speeds.
+                  Founder of DevGrids & The Luxury Watch Agency. Builds custom digital flagships with sub-second speeds.
                 </p>
               </div>
 
@@ -177,61 +321,31 @@ export default async function JournalPostPage({ params }: JournalPostProps) {
               </div>
             </aside>
 
-            {/* Article Prose Body */}
-            <div className="lg:col-span-8 max-w-2xl text-text leading-relaxed space-y-8 text-base md:text-lg">
-              {/* Parse sections cleanly */}
+            {/* Article Prose Body + Auto-Placed Visuals */}
+            <div className="lg:col-span-8 max-w-2xl text-text leading-relaxed space-y-6 text-base md:text-lg">
               <div className="prose-content space-y-6">
-                <p className="text-lg md:text-xl font-normal text-text-muted leading-relaxed">
-                  {post.content.split("\n\n")[0]}
-                </p>
+                {blocks.map((block, idx) => (
+                  <div key={`section-${idx}`}>
+                    {renderBlock(block, idx, idx === 0)}
+                    {imageLayout === "auto" && insertionMap.has(idx) && (
+                      <ImageGroupBlock images={insertionMap.get(idx)!} />
+                    )}
+                    {imageLayout === "grid" && idx === 0 && galleryImages.length > 0 && (
+                      <ImageGroupBlock images={galleryImages} />
+                    )}
+                  </div>
+                ))}
 
-                <p className="text-base md:text-lg text-text-muted leading-relaxed">
-                  {post.content.split("\n\n")[1]}
-                </p>
-
-                {/* Example code block inside post */}
-                {post.slug === "how-i-build-custom-sites-faster-with-antigravity" && (
-                  <CodeBlock
-                    language="css"
-                    code={`:root {
-  --accent: #FF6A1A;
-  --surface: #262626;
-  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-glow: 0 0 40px rgba(255, 106, 26, 0.35);
-}`}
-                  />
+                {imageLayout === "auto" && trailingImages.length > 0 && (
+                  <ImageGroupBlock images={trailingImages} />
                 )}
-
-                {post.content
-                  .split("\n\n")
-                  .slice(2)
-                  .map((paragraph, idx) => {
-                    if (paragraph.startsWith("### ")) {
-                      return (
-                        <h2
-                          key={idx}
-                          className="text-2xl md:text-3xl font-medium tracking-tight text-text pt-6"
-                        >
-                          {paragraph.replace("### ", "")}
-                        </h2>
-                      );
-                    }
-                    if (paragraph.startsWith("```")) {
-                      return null; // Handled by codeblock
-                    }
-                    return (
-                      <p key={idx} className="text-text-muted leading-relaxed">
-                        {paragraph}
-                      </p>
-                    );
-                  })}
               </div>
 
               {/* End of article author signoff */}
               <div className="pt-12 mt-12 border-t border-border flex items-center justify-between">
                 <div>
                   <p className="text-text font-medium text-sm">Have thoughts or questions?</p>
-                  <p className="text-text-muted text-xs">Reach out on Twitter/X or book a call.</p>
+                  <p className="text-text-muted text-xs">Reach out directly or book a call.</p>
                 </div>
                 <Link
                   href="/contact"
@@ -274,4 +388,3 @@ export default async function JournalPostPage({ params }: JournalPostProps) {
     </>
   );
 }
-

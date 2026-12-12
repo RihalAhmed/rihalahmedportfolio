@@ -1,12 +1,16 @@
 import Hero from "@/components/Hero";
 import IntroStatement from "@/components/IntroStatement";
 import AgenciesSection from "@/components/AgenciesSection";
-import WorkGrid from "@/components/WorkGrid";
 import ArchedCarousel from "@/components/ArchedCarousel";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import JournalPreview from "@/components/JournalPreview";
+import { getJournalPosts } from "@/lib/journal";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const posts = await getJournalPosts();
+
   return (
     <>
       {/* 1. Hero Signature Section */}
@@ -18,17 +22,14 @@ export default function HomePage() {
       {/* 3. Founder Agencies Section */}
       <AgenciesSection />
 
-      {/* 4. Work Grid (First card spans 2 columns) */}
-      <WorkGrid limit={5} />
-
-      {/* 5. Arched Image Carousel CTA */}
+      {/* 4. Visual Gallery & Conference Video + CTA */}
       <ArchedCarousel />
 
-      {/* 6. Testimonials (3-up grid) */}
+      {/* 5. Testimonials (3-up grid) */}
       <TestimonialsSection />
 
-      {/* 7. Studio Journal Preview */}
-      <JournalPreview />
+      {/* 6. Studio Journal Preview */}
+      <JournalPreview posts={posts} />
     </>
   );
 }

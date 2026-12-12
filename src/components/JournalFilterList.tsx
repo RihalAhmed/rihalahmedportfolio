@@ -1,26 +1,20 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Search, ArrowUpRight } from "lucide-react";
+import type { JournalPost } from "@/lib/journal";
 
-interface Post {
-  slug: string;
-  title: string;
-  subtitle: string;
-  date: string;
-  readTime: string;
-  tags: string[];
-  coverImage: string;
-  excerpt: string;
-}
-
-export default function JournalFilterList({ posts }: { posts: Post[] }) {
+export default function JournalFilterList({ posts }: { posts: JournalPost[] }) {
   const [query, setQuery] = useState("");
   const [activeTag, setActiveTag] = useState("All");
 
-  const tags = ["All", "Workflow", "Antigravity", "Business", "Design", "Typography"];
+  const tags = useMemo(() => {
+    const collected = new Set<string>(["All"]);
+    posts.forEach((p) => p.tags.forEach((t) => collected.add(t)));
+    return Array.from(collected);
+  }, [posts]);
 
   const filtered = posts.filter((post) => {
     const matchesQuery =
@@ -81,6 +75,7 @@ export default function JournalFilterList({ posts }: { posts: Post[] }) {
                   src={post.coverImage}
                   alt={post.title}
                   fill
+                  unoptimized
                   className="object-cover transition-transform duration-500 ease-spring group-hover:scale-[1.04]"
                 />
                 <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
@@ -111,13 +106,18 @@ export default function JournalFilterList({ posts }: { posts: Post[] }) {
             </div>
 
             <div className="pt-6 mt-4 border-t border-border/40 flex items-center justify-between text-xs font-mono text-text group-hover:text-accent transition-colors">
-              <span className="uppercase tracking-wider">Read Full Article</span>
+              <span className="uppercase tracking-wider">Read Article</span>
               <ArrowUpRight className="w-4 h-4 text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </div>
           </Link>
         ))}
+
+        {filtered.length === 0 && (
+          <div className="col-span-full py-16 text-center rounded-card bg-surface border border-border">
+            <p className="text-text-muted text-lg">No articles found matching &ldquo;{query}&rdquo;.</p>
+          </div>
+        )}
       </div>
     </div>
   );
 }
-

@@ -5,10 +5,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import Button from "./Button";
-import journalData from "../../content/journal.json";
+import type { JournalPost } from "@/lib/journal";
+import defaultJournalData from "../../content/journal.json";
 
-export default function JournalPreview() {
-  const latestPosts = journalData.slice(0, 3);
+export default function JournalPreview({ posts }: { posts?: JournalPost[] }) {
+  const sourcePosts = posts && posts.length > 0 ? posts : (defaultJournalData as JournalPost[]);
+  const latestPosts = sourcePosts.slice(0, 3);
 
   return (
     <section className="w-full py-24 md:py-36 px-6 md:px-12 border-t border-border">
@@ -45,6 +47,7 @@ export default function JournalPreview() {
                     src={post.coverImage}
                     alt={post.title}
                     fill
+                    unoptimized
                     className="object-cover transition-transform duration-500 ease-spring group-hover:scale-[1.04]"
                     sizes="(max-width: 768px) 100vw, 400px"
                   />
@@ -90,4 +93,3 @@ export default function JournalPreview() {
     </section>
   );
 }
-

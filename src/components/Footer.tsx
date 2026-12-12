@@ -22,10 +22,10 @@ export default function Footer() {
   return (
     <footer className="w-full bg-bg-elevated border-t border-border mt-24 md:mt-36 pt-20 md:pt-28 pb-12 transition-colors duration-300">
       <div className="max-w-content mx-auto px-6 md:px-12">
-        {/* Large Contact CTA Box */}
-        <div className="relative rounded-card p-8 md:p-16 bg-surface border border-border shadow-dark overflow-hidden mb-20">
+        {/* Large Contact CTA Box with distinct solid background */}
+        <div className="relative rounded-card p-8 md:p-16 bg-[#0D0E12] border border-white/15 shadow-[0_24px_80px_rgba(0,0,0,0.65)] overflow-hidden mb-20">
           {/* Subtle accent glow behind CTA */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-96 h-96 bg-accent/15 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-10">
             <div className="space-y-4 max-w-xl">
@@ -48,7 +48,7 @@ export default function Footer() {
               <button
                 onClick={copyEmail}
                 type="button"
-                className="inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded-pill bg-bg border border-border text-text hover:bg-surface-hover text-sm font-medium transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded-pill bg-[#1B1D24] border border-white/15 text-text hover:bg-[#252832] text-sm font-medium transition-colors"
               >
                 {copied ? (
                   <>
@@ -70,17 +70,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-16 border-b border-border">
           {/* Col 1: Studio info */}
           <div className="md:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-7 h-7 rounded-full bg-accent flex items-center justify-center text-white font-mono text-xs font-bold">
-                R
-              </div>
-              <span className="text-lg font-medium text-text">{siteConfig.name}</span>
-            </div>
             <p className="text-text-muted text-sm max-w-md leading-relaxed">
               {siteConfig.bio}
             </p>
             <div className="font-mono text-xs text-text-faint pt-2">
-              Based in {siteConfig.contact.location} • Works worldwide (US/UK friendly)
+              Works worldwide (US/UK friendly)
             </div>
           </div>
 
@@ -163,7 +157,7 @@ export default function Footer() {
           </div>
 
           <div>
-            © {new Date().getFullYear()} Rihal Ahmed. Designed & Built strictly per DESIGN.md.
+            © {new Date().getFullYear()} Rihal Ahmed.
           </div>
 
           <button

@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
-import journalData from "../../../content/journal.json";
+import { getJournalPosts } from "@/lib/journal";
+
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   const baseUrl = "https://rihal.design";
+  const journalData = await getJournalPosts();
 
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -33,4 +36,3 @@ export async function GET() {
     },
   });
 }
-

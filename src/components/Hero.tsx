@@ -58,10 +58,7 @@ export default function Hero() {
           </div>
 
           <div className="flex items-center gap-3 shrink-0 self-start md:self-center">
-            <Button href="#work" variant="primary">
-              {siteConfig.hero.ctaText}
-            </Button>
-            <Button href="/contact" variant="secondary">
+            <Button href="/contact" variant="primary">
               {siteConfig.hero.secondaryCtaText}
             </Button>
           </div>
