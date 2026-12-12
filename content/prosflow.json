@@ -1,0 +1,156 @@
+{
+  "name": "Prosflow",
+  "badge": "Current SaaS Venture • In Active Development",
+  "logo": "/images/prosflow/prosflow.svg",
+  "founder": {
+    "name": "Rihal Ahmed",
+    "role": "Founder & Creator",
+    "image": "/images/prosflow/rihal-creator.jpg",
+    "note": "Designing and engineering Prosflow from the ground up for agency owners, freelancers, and marketers."
+  },
+  "headline": "Turn website prospects into paying clients — in one unified workflow.",
+  "summary": "Prosflow is an all-in-one sales workflow SaaS designed for digital marketing agency owners, freelancers, and marketers. Instead of sending prospects a static, forgettable PDF audit, Prosflow combines website auditing, actionable insights, sales scripting, and personalized client presentations into a single shareable experience.",
+  "steps": [
+    {
+      "number": "01",
+      "id": "audit",
+      "title": "Prospect Website Auditing",
+      "shortTitle": "Website Audit",
+      "description": "Add a potential client's website and generate an audit covering SEO, website design, user experience, technical issues, trust signals, and conversion opportunities."
+    },
+    {
+      "number": "02",
+      "id": "insights",
+      "title": "Actionable Insights & Recommendations",
+      "shortTitle": "Insights & Grade",
+      "description": "Identify website weaknesses, prioritize improvements, and provide structured recommendations with an overall performance grade."
+    },
+    {
+      "number": "03",
+      "id": "script",
+      "title": "Sales Script Generation",
+      "shortTitle": "Sales Script",
+      "description": "Turn audit findings into a personalized sales approach, including talking points, suggested wording, tactics, and a clear service blueprint."
+    },
+    {
+      "number": "04",
+      "id": "space",
+      "title": "Create a Shareable Sales Space",
+      "shortTitle": "Sales Space",
+      "description": "Build a personalized presentation containing audit results, Loom video walkthroughs, recommendations, the agency's process, website demos, and service offers."
+    },
+    {
+      "number": "05",
+      "id": "convert",
+      "title": "Convert Prospects into Clients",
+      "shortTitle": "Convert & Close",
+      "description": "Share everything through a single link, giving prospects a clear understanding of their problems and how your agency can help."
+    }
+  ],
+  "prospects": [
+    {
+      "id": "roofing",
+      "domain": "oakridgeroofing.com",
+      "brand": "Oakridge Roofing Co.",
+      "industry": "Home Services",
+      "grade": "C+",
+      "score": 62,
+      "potentialScore": 95,
+      "metrics": [
+        { "label": "SEO & Local Search", "score": 54, "status": "Needs Work" },
+        { "label": "Website Design", "score": 61, "status": "Outdated" },
+        { "label": "User Experience", "score": 58, "status": "Slow Mobile" },
+        { "label": "Technical Health", "score": 66, "status": "4.6s LCP" },
+        { "label": "Trust Signals", "score": 49, "status": "Hidden Reviews" },
+        { "label": "Conversion Opps", "score": 42, "status": "No Clear CTA" }
+      ],
+      "recommendations": [
+        {
+          "priority": "Critical",
+          "area": "Conversion Funnel",
+          "issue": "Quote button is buried below the fold on mobile",
+          "impact": "+38% est. lead capture"
+        },
+        {
+          "priority": "High",
+          "area": "Trust & Proof",
+          "issue": "Google reviews (4.9★) & license badges aren't visible on landing",
+          "impact": "Immediate buyer confidence"
+        },
+        {
+          "priority": "Quick Win",
+          "area": "Technical SEO",
+          "issue": "Missing local service schema & unoptimized hero images",
+          "impact": "4.6s → 1.1s load speed"
+        }
+      ],
+      "scripts": {
+        "loom": "\"Hey Mark — I pulled up oakridgeroofing.com after seeing your Google reviews. Your reputation is 4.9 stars, yet on mobile visitors have to scroll 3 screens just to request a roof estimate. I recorded a 2-minute breakdown and built a quick preview of how fixing that above-the-fold trust gap captures more local calls.\"",
+        "talkingPoints": [
+          "Anchor on their existing 4.9★ reputation that the site fails to showcase.",
+          "Show the 4.6s mobile load delay costing paid ad & search traffic.",
+          "Walk through the custom redesign concept rather than pitching generic web design."
+        ],
+        "blueprint": "Phase 1: Conversion Wireframe & Local SEO Schema → Phase 2: Sub-Second Mobile Flagship → Phase 3: Estimate Funnel Tracking"
+      },
+      "offer": {
+        "package": "High-Converting Contractor Flagship",
+        "timeline": "14 Days to Launch",
+        "deliverables": ["Custom Brand UI", "Local SEO Architecture", "Mobile Estimate Funnel"]
+      },
+      "shareSlug": "prosflow.app/space/oakridge-roofing"
+    },
+    {
+      "id": "watch",
+      "domain": "valengeneve.ch",
+      "brand": "Valen Genève",
+      "industry": "Luxury Horology",
+      "grade": "B-",
+      "score": 68,
+      "potentialScore": 97,
+      "metrics": [
+        { "label": "SEO & Search", "score": 71, "status": "Fair" },
+        { "label": "Website Design", "score": 64, "status": "Template Feel" },
+        { "label": "User Experience", "score": 69, "status": "Rigid Nav" },
+        { "label": "Technical Health", "score": 62, "status": "Heavy Scripts" },
+        { "label": "Trust Signals", "score": 74, "status": "Split Story" },
+        { "label": "Conversion Opps", "score": 55, "status": "Flat PDP" }
+      ],
+      "recommendations": [
+        {
+          "priority": "Critical",
+          "area": "Desire & Storytelling",
+          "issue": "Product page reads like a spec sheet instead of a boutique showcase",
+          "impact": "+2.4x collector engagement"
+        },
+        {
+          "priority": "High",
+          "area": "Luxury Speed",
+          "issue": "Uncompressed macro photography stalls mobile browsing at 3.9s",
+          "impact": "Sub-second tactile feel"
+        },
+        {
+          "priority": "Quick Win",
+          "area": "Trust Signals",
+          "issue": "Swiss provenance & warranty assurance hidden in footer links",
+          "impact": "Higher checkout confidence"
+        }
+      ],
+      "scripts": {
+        "loom": "\"Hi Julian — your Caliber 04 chronograph looks remarkable, but right now your product page presents a $4,800 timepiece the same way a standard Shopify template sells apparel. I put together an interactive audit and a custom boutique concept showing how visual pacing elevates perceived value.\"",
+        "talkingPoints": [
+          "Highlight the disconnect between craftsmanship quality and generic template UI.",
+          "Demonstrate tactile macro framing and faster mobile interaction.",
+          "Present a turnkey 21-day flagship migration with zero downtime."
+        ],
+        "blueprint": "Phase 1: Editorial Art Direction → Phase 2: Custom Interactive PDP → Phase 3: Global Checkout Optimization"
+      },
+      "offer": {
+        "package": "Boutique Horology Flagship",
+        "timeline": "21 Days to Launch",
+        "deliverables": ["Editorial Art Direction", "Interactive Dial Showcase", "Sub-Second Performance"]
+      },
+      "shareSlug": "prosflow.app/space/valen-geneve"
+    }
+  ]
+}

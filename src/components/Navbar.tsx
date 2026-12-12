@@ -56,9 +56,9 @@ export default function Navbar() {
   }, [isMenuOpen]);
 
   const navLinks = [
-    { name: "Work", href: "/work", number: "01" },
-    { name: "About", href: "/about", number: "02" },
-    { name: "Agencies", href: "/#agencies", number: "03" },
+    { name: "About", href: "/about", number: "01" },
+    { name: "Agencies", href: "/#agencies", number: "02" },
+    { name: "Prosflow", href: "/#prosflow", number: "03" },
     { name: "Services", href: "/services", number: "04" },
     { name: "Journal", href: "/journal", number: "05" },
     { name: "Ventures", href: "/ventures", number: "06" },

@@ -1,6 +1,7 @@
 import Hero from "@/components/Hero";
 import IntroStatement from "@/components/IntroStatement";
 import AgenciesSection from "@/components/AgenciesSection";
+import ProsflowSection from "@/components/ProsflowSection";
 import ArchedCarousel from "@/components/ArchedCarousel";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import JournalPreview from "@/components/JournalPreview";
@@ -22,13 +23,16 @@ export default async function HomePage() {
       {/* 3. Founder Agencies Section */}
       <AgenciesSection />
 
-      {/* 4. Visual Gallery & Conference Video + CTA */}
+      {/* 4. Prosflow SaaS Interactive Showcase */}
+      <ProsflowSection />
+
+      {/* 5. Visual Gallery & Conference Video + CTA */}
       <ArchedCarousel />
 
-      {/* 5. Testimonials (3-up grid) */}
+      {/* 6. Testimonials (3-up grid) */}
       <TestimonialsSection />
 
-      {/* 6. Studio Journal Preview */}
+      {/* 7. Studio Journal Preview */}
       <JournalPreview posts={posts} />
     </>
   );

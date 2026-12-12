@@ -88,8 +88,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/work" className="text-text-muted hover:text-accent transition-colors">
-                  Selected Work
+                <Link href="/#prosflow" className="text-text-muted hover:text-accent transition-colors">
+                  Prosflow SaaS
                 </Link>
               </li>
               <li>
