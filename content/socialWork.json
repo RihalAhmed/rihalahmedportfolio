@@ -1,0 +1,59 @@
+{
+  "pill": "Volunteering & Social Works",
+  "title": "Grounded in Community & Real-World Aid",
+  "summary": "Building digital ventures is only half the story. Beyond screens and code, I actively contribute to grassroots community initiatives — from frontline pandemic relief with Volunteer for Bangladesh to seasonal clothing and essential supply drives across Kushtia.",
+  "initiatives": [
+    {
+      "id": "vbd-covid-relief",
+      "badge": "COVID-19 Response • Volunteer for Bangladesh",
+      "period": "Pandemic Relief",
+      "title": "Frontline Relief with Volunteer for Bangladesh",
+      "description": "During the height of COVID-19, I teamed up with Volunteer for Bangladesh (VBD) volunteers on the ground to source, pack, and deliver emergency food and daily relief supplies directly to vulnerable families.",
+      "highlights": [
+        "Volunteer for Bangladesh (#KindnessMatters)",
+        "On-the-ground emergency food & supply runs",
+        "Coordinated neighborhood relief distribution"
+      ],
+      "images": [
+        {
+          "src": "/images/volunteering/vbd-covid-1.jpg",
+          "caption": "Field briefing with the Volunteer for Bangladesh team during COVID-19 relief operations."
+        },
+        {
+          "src": "/images/volunteering/vbd-covid-2.jpg",
+          "caption": "Delivering emergency supply packs across local streets (#KindnessMatters)."
+        }
+      ]
+    },
+    {
+      "id": "kushtia-clothing-drives",
+      "badge": "Grassroots Aid • Kushtia",
+      "period": "Winter & Summer Drives",
+      "title": "Clothing & Essential Goods Drives in Kushtia",
+      "description": "Across cold winter months and peak summer seasons in Kushtia, we pool resources to purchase needed essentials and distribute warm winter wear and fresh clothing directly to underprivileged families and children.",
+      "highlights": [
+        "Winter warmth & summer clothing distributions",
+        "Purchased essential everyday goods for local families",
+        "Direct community-led outreach in Kushtia"
+      ],
+      "images": [
+        {
+          "src": "/images/volunteering/kushtia-drive-1.jpg",
+          "caption": "Sorting and handing out clothing directly to families in Kushtia."
+        },
+        {
+          "src": "/images/volunteering/kushtia-drive-2.jpg",
+          "caption": "Community gathering during our seasonal clothing distribution."
+        },
+        {
+          "src": "/images/volunteering/kushtia-drive-3.jpg",
+          "caption": "Distributing garments and essentials to local mothers and children."
+        },
+        {
+          "src": "/images/volunteering/kushtia-drive-4.jpg",
+          "caption": "On-site distribution ensuring every family receives items they need."
+        }
+      ]
+    }
+  ]
+}

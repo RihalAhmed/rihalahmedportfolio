@@ -61,8 +61,9 @@ export default function Navbar() {
     { name: "Prosflow", href: "/#prosflow", number: "03" },
     { name: "Services", href: "/services", number: "04" },
     { name: "Journal", href: "/journal", number: "05" },
-    { name: "Ventures", href: "/ventures", number: "06" },
-    { name: "Contact", href: "/contact", number: "07" },
+    { name: "Social Works", href: "/#social-work", number: "06" },
+    { name: "Ventures", href: "/ventures", number: "07" },
+    { name: "Contact", href: "/contact", number: "08" },
   ];
 
   return (

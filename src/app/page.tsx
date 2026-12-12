@@ -4,6 +4,7 @@ import AgenciesSection from "@/components/AgenciesSection";
 import ProsflowSection from "@/components/ProsflowSection";
 import ArchedCarousel from "@/components/ArchedCarousel";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import SocialWorksSection from "@/components/SocialWorksSection";
 import JournalPreview from "@/components/JournalPreview";
 import { getJournalPosts } from "@/lib/journal";
 
@@ -32,7 +33,10 @@ export default async function HomePage() {
       {/* 6. Testimonials (3-up grid) */}
       <TestimonialsSection />
 
-      {/* 7. Studio Journal Preview */}
+      {/* 7. Volunteering & Social Works */}
+      <SocialWorksSection />
+
+      {/* 8. Studio Journal Preview */}
       <JournalPreview posts={posts} />
     </>
   );

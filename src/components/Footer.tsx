@@ -108,6 +108,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/#social-work" className="text-text-muted hover:text-accent transition-colors">
+                  Volunteering &amp; Social Works
+                </Link>
+              </li>
+              <li>
                 <Link href="/ventures" className="text-text-muted hover:text-accent transition-colors">
                   Ventures
                 </Link>
